@@ -1,0 +1,19 @@
+# data and trained artifacts
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+!models/*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# misc
+.DS_Store
+.ipynb_checkpoints/
+
+# local tooling
+.claude/
