@@ -1,0 +1,33 @@
+prompt,expected,matcher,space,matched,match_correct,n_tracks,fit_part1_mood,fit_part1 (consistency check only),unique_artists,max_songs_one_artist,relaxed_box,comedy_or_spoken_tracks,seed_genre_relevance,note,fit_part2_mood,fit_part2 (consistency check only)
+"late night coding session, need to concentrate",focus,keyword,raw,focus,True,20,focus,0.8,20.0,1.0,,0.0,n/a (mood mode),,,
+"late night coding session, need to concentrate",focus,keyword,learned,focus,True,20,focus,0.95,20.0,1.0,,0.0,n/a (mood mode),,,
+"late night coding session, need to concentrate",focus,sentence,raw,sleep + focus,False,20,focus,0.2,19.0,2.0,"focus: box widened by 0.025 on each side (energy (0.225, 0.575), valence (0.275, 0.625)) because the 200 nearest candidates had too few songs in the original box",0.0,n/a (mood mode),,,
+"late night coding session, need to concentrate",focus,sentence,learned,sleep + focus,False,20,focus,0.4,20.0,1.0,,0.0,n/a (mood mode),,,
+getting ready for a night out with my friends,hype,keyword,raw,no match,False,0,,,,,,,n/a (mood mode),no mood matched -> no playlist,,
+getting ready for a night out with my friends,hype,keyword,learned,no match,False,0,,,,,,,n/a (mood mode),no mood matched -> no playlist,,
+getting ready for a night out with my friends,hype,sentence,raw,sleep,False,20,hype,0.0,18.0,2.0,,0.0,n/a (mood mode),,,
+getting ready for a night out with my friends,hype,sentence,learned,sleep,False,20,hype,0.0,17.0,2.0,,0.0,n/a (mood mode),,,
+lazy beach afternoon with a cold drink,chill,keyword,raw,chill,True,20,chill,0.95,18.0,2.0,,0.0,n/a (mood mode),,,
+lazy beach afternoon with a cold drink,chill,keyword,learned,chill,True,20,chill,1.0,20.0,1.0,,0.0,n/a (mood mode),,,
+lazy beach afternoon with a cold drink,chill,sentence,raw,chill,True,20,chill,0.95,18.0,2.0,,0.0,n/a (mood mode),,,
+lazy beach afternoon with a cold drink,chill,sentence,learned,chill,True,20,chill,1.0,20.0,1.0,,0.0,n/a (mood mode),,,
+missing someone who moved away,sad,keyword,raw,sad,True,20,sad,0.95,20.0,1.0,,0.0,n/a (mood mode),,,
+missing someone who moved away,sad,keyword,learned,sad,True,20,sad,1.0,20.0,1.0,,0.0,n/a (mood mode),,,
+missing someone who moved away,sad,sentence,raw,sad,True,20,sad,0.95,20.0,1.0,,0.0,n/a (mood mode),,,
+missing someone who moved away,sad,sentence,learned,sad,True,20,sad,1.0,20.0,1.0,,0.0,n/a (mood mode),,,
+"can't sleep, need something soothing at 2am",sleep,keyword,raw,sleep,True,20,sleep,1.0,18.0,2.0,,0.0,n/a (mood mode),,,
+"can't sleep, need something soothing at 2am",sleep,keyword,learned,sleep,True,20,sleep,1.0,17.0,2.0,,0.0,n/a (mood mode),,,
+"can't sleep, need something soothing at 2am",sleep,sentence,raw,sleep,True,20,sleep,1.0,18.0,2.0,,0.0,n/a (mood mode),,,
+"can't sleep, need something soothing at 2am",sleep,sentence,learned,sleep,True,20,sleep,1.0,17.0,2.0,,0.0,n/a (mood mode),,,
+furious after losing the championship,angry,keyword,raw,angry,True,20,angry,1.0,20.0,1.0,,0.0,n/a (mood mode),,,
+furious after losing the championship,angry,keyword,learned,angry,True,20,angry,1.0,18.0,2.0,,0.0,n/a (mood mode),,,
+furious after losing the championship,angry,sentence,raw,angry,True,20,angry,1.0,20.0,1.0,,0.0,n/a (mood mode),,,
+furious after losing the championship,angry,sentence,learned,angry,True,20,angry,1.0,18.0,2.0,,0.0,n/a (mood mode),,,
+mellow but productive afternoon at the library,chill + focus,keyword,raw,chill + focus,True,20,chill,0.55,19.0,2.0,,0.0,n/a (mood mode),,focus,0.4
+mellow but productive afternoon at the library,chill + focus,keyword,learned,chill + focus,True,20,chill,0.7,18.0,2.0,,0.0,n/a (mood mode),,focus,0.4
+mellow but productive afternoon at the library,chill + focus,sentence,raw,chill + focus,True,20,chill,0.55,19.0,2.0,,0.0,n/a (mood mode),,focus,0.4
+mellow but productive afternoon at the library,chill + focus,sentence,learned,chill + focus,True,20,chill,0.7,18.0,2.0,,0.0,n/a (mood mode),,focus,0.4
+melancholy and sleepy on a cold night,sad + sleep,keyword,raw,sad + sleep,True,20,sad,0.4,19.0,2.0,,0.0,n/a (mood mode),,sleep,0.5
+melancholy and sleepy on a cold night,sad + sleep,keyword,learned,sad + sleep,True,20,sad,0.4,19.0,2.0,,0.0,n/a (mood mode),,sleep,0.6
+melancholy and sleepy on a cold night,sad + sleep,sentence,raw,sad + sleep,True,20,sad,0.4,19.0,2.0,,0.0,n/a (mood mode),,sleep,0.5
+melancholy and sleepy on a cold night,sad + sleep,sentence,learned,sad + sleep,True,20,sad,0.4,19.0,2.0,,0.0,n/a (mood mode),,sleep,0.6
