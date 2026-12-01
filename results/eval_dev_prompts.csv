@@ -1,0 +1,41 @@
+prompt,expected,matcher,space,matched,match_correct,n_tracks,fit_part1_mood,fit_part1 (consistency check only),fit_part2_mood,fit_part2 (consistency check only),unique_artists,max_songs_one_artist,relaxed_box,comedy_or_spoken_tracks,seed_genre_relevance,note
+chill but focused,chill + focus,keyword,raw,chill + focus,True,20,chill,0.55,focus,0.4,19.0,2.0,,0.0,n/a (mood mode),
+chill but focused,chill + focus,keyword,learned,chill + focus,True,20,chill,0.7,focus,0.4,18.0,2.0,,0.0,n/a (mood mode),
+chill but focused,chill + focus,sentence,raw,chill + focus,True,20,chill,0.55,focus,0.4,19.0,2.0,,0.0,n/a (mood mode),
+chill but focused,chill + focus,sentence,learned,chill + focus,True,20,chill,0.7,focus,0.4,18.0,2.0,,0.0,n/a (mood mode),
+hype me up for leg day at the gym,hype,keyword,raw,hype,True,20,hype,0.85,,,19.0,2.0,,0.0,n/a (mood mode),
+hype me up for leg day at the gym,hype,keyword,learned,hype,True,20,hype,0.9,,,19.0,2.0,,0.0,n/a (mood mode),
+hype me up for leg day at the gym,hype,sentence,raw,hype,True,20,hype,0.85,,,19.0,2.0,,0.0,n/a (mood mode),
+hype me up for leg day at the gym,hype,sentence,learned,hype,True,20,hype,0.9,,,19.0,2.0,,0.0,n/a (mood mode),
+sad songs for after a breakup,sad,keyword,raw,sad,True,20,sad,0.95,,,20.0,1.0,,0.0,n/a (mood mode),
+sad songs for after a breakup,sad,keyword,learned,sad,True,20,sad,1.0,,,20.0,1.0,,0.0,n/a (mood mode),
+sad songs for after a breakup,sad,sentence,raw,sad,True,20,sad,0.95,,,20.0,1.0,,0.0,n/a (mood mode),
+sad songs for after a breakup,sad,sentence,learned,sad,True,20,sad,1.0,,,20.0,1.0,,0.0,n/a (mood mode),
+help me fall asleep,sleep,keyword,raw,sleep,True,20,sleep,1.0,,,18.0,2.0,,0.0,n/a (mood mode),
+help me fall asleep,sleep,keyword,learned,sleep,True,20,sleep,1.0,,,17.0,2.0,,0.0,n/a (mood mode),
+help me fall asleep,sleep,sentence,raw,sleep,True,20,sleep,1.0,,,18.0,2.0,,0.0,n/a (mood mode),
+help me fall asleep,sleep,sentence,learned,sleep,True,20,sleep,1.0,,,17.0,2.0,,0.0,n/a (mood mode),
+so angry I want to scream,angry,keyword,raw,angry,True,20,angry,1.0,,,20.0,1.0,,0.0,n/a (mood mode),
+so angry I want to scream,angry,keyword,learned,angry,True,20,angry,1.0,,,18.0,2.0,,0.0,n/a (mood mode),
+so angry I want to scream,angry,sentence,raw,angry,True,20,angry,1.0,,,20.0,1.0,,0.0,n/a (mood mode),
+so angry I want to scream,angry,sentence,learned,angry,True,20,angry,1.0,,,18.0,2.0,,0.0,n/a (mood mode),
+deep focus for studying for my exam,focus,keyword,raw,focus,True,20,focus,0.8,,,20.0,1.0,,0.0,n/a (mood mode),
+deep focus for studying for my exam,focus,keyword,learned,focus,True,20,focus,0.95,,,20.0,1.0,,0.0,n/a (mood mode),
+deep focus for studying for my exam,focus,sentence,raw,focus,True,20,focus,0.8,,,20.0,1.0,,0.0,n/a (mood mode),
+deep focus for studying for my exam,focus,sentence,learned,focus,True,20,focus,0.95,,,20.0,1.0,,0.0,n/a (mood mode),
+pregame before the football game,hype,keyword,raw,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+pregame before the football game,hype,keyword,learned,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+pregame before the football game,hype,sentence,raw,hype,True,20,hype,0.85,,,19.0,2.0,,0.0,n/a (mood mode),
+pregame before the football game,hype,sentence,learned,hype,True,20,hype,0.9,,,19.0,2.0,,0.0,n/a (mood mode),
+stuck in traffic and annoyed,angry,keyword,raw,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+stuck in traffic and annoyed,angry,keyword,learned,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+stuck in traffic and annoyed,angry,sentence,raw,angry,True,20,angry,1.0,,,20.0,1.0,,0.0,n/a (mood mode),
+stuck in traffic and annoyed,angry,sentence,learned,angry,True,20,angry,1.0,,,18.0,2.0,,0.0,n/a (mood mode),
+rainy day in my dorm,chill,keyword,raw,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+rainy day in my dorm,chill,keyword,learned,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+rainy day in my dorm,chill,sentence,raw,chill,True,20,chill,0.95,,,18.0,2.0,,0.0,n/a (mood mode),
+rainy day in my dorm,chill,sentence,learned,chill,True,20,chill,1.0,,,20.0,1.0,,0.0,n/a (mood mode),
+main character energy walking to class,hype,keyword,raw,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+main character energy walking to class,hype,keyword,learned,no match,False,0,,,,,,,,,n/a (mood mode),no mood matched -> no playlist
+main character energy walking to class,hype,sentence,raw,hype,True,20,hype,0.85,,,19.0,2.0,,0.0,n/a (mood mode),
+main character energy walking to class,hype,sentence,learned,hype,True,20,hype,0.9,,,19.0,2.0,,0.0,n/a (mood mode),
