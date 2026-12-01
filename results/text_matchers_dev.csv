@@ -1,0 +1,21 @@
+prompt,expected,method,matched,correct,detail
+chill but focused,chill + focus,keyword,chill + focus,True,"tie: chill=['chill'], focus=['focused']"
+chill but focused,chill + focus,sentence,chill + focus,True,blend: clauses picked chill and focus
+hype me up for leg day at the gym,hype,keyword,hype,True,"hype=['hype', 'gym', 'leg day']"
+hype me up for leg day at the gym,hype,sentence,hype,True,gap to 2nd (chill) 0.105 > margin 0.02
+sad songs for after a breakup,sad,keyword,sad,True,"sad=['sad', 'breakup']"
+sad songs for after a breakup,sad,sentence,sad,True,gap to 2nd (angry) 0.338 > margin 0.02
+help me fall asleep,sleep,keyword,sleep,True,sleep=['asleep']
+help me fall asleep,sleep,sentence,sleep,True,gap to 2nd (chill) 0.280 > margin 0.02
+so angry I want to scream,angry,keyword,angry,True,"angry=['angry', 'scream']"
+so angry I want to scream,angry,sentence,angry,True,gap to 2nd (chill) 0.179 > margin 0.02
+deep focus for studying for my exam,focus,keyword,focus,True,"focus=['focus', 'studying', 'exam']"
+deep focus for studying for my exam,focus,sentence,focus,True,gap to 2nd (chill) 0.276 > margin 0.02
+pregame before the football game,hype,keyword,no match,False,no keyword hits
+pregame before the football game,hype,sentence,hype,True,gap to 2nd (sleep) 0.021 > margin 0.02
+stuck in traffic and annoyed,angry,keyword,no match,False,no keyword hits
+stuck in traffic and annoyed,angry,sentence,angry,True,gap to 2nd (focus) 0.033 > margin 0.02
+rainy day in my dorm,chill (or sad),keyword,no match,False,no keyword hits
+rainy day in my dorm,chill (or sad),sentence,chill,True,gap to 2nd (angry) 0.042 > margin 0.02
+main character energy walking to class,hype (or chill),keyword,no match,False,no keyword hits
+main character energy walking to class,hype (or chill),sentence,hype,True,gap to 2nd (focus) 0.076 > margin 0.02
