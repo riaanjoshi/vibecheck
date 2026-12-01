@@ -1,0 +1,36 @@
+{
+  "n_seeds": 200,
+  "picks_per_seed": 20,
+  "seed_pool": "test split, playable",
+  "methods": [
+    {
+      "method": "Raw feature KNN, max 2 per artist",
+      "same_family_share": 0.258,
+      "unique_artists": 18.91,
+      "max_songs_one_artist": 1.665,
+      "n_picks": 20.0
+    },
+    {
+      "method": "Raw feature KNN, no artist cap (ablation)",
+      "same_family_share": 0.2628,
+      "unique_artists": 18.6,
+      "max_songs_one_artist": 1.985,
+      "n_picks": 20.0
+    },
+    {
+      "method": "Random songs",
+      "same_family_share": 0.1015,
+      "unique_artists": 19.945,
+      "max_songs_one_artist": 1.055,
+      "n_picks": 20.0
+    },
+    {
+      "method": "Top 20 most popular songs",
+      "same_family_share": 0.096,
+      "unique_artists": 19.0,
+      "max_songs_one_artist": 2.0,
+      "n_picks": 20.0
+    }
+  ],
+  "knn_over_random": 2.542
+}

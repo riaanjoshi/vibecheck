@@ -1,0 +1,801 @@
+method,seed,n_picks,same_family_share,unique_artists,max_songs_one_artist
+"Raw feature KNN, max 2 per artist",29911,20,0.35,19,2
+"Raw feature KNN, max 2 per artist",40701,20,0.3,17,2
+"Raw feature KNN, max 2 per artist",36429,20,0.3,20,1
+"Raw feature KNN, max 2 per artist",7318,20,0.75,17,2
+"Raw feature KNN, max 2 per artist",7339,20,0.2,18,2
+"Raw feature KNN, max 2 per artist",28480,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",40727,20,0.0,17,2
+"Raw feature KNN, max 2 per artist",52814,20,0.8,17,2
+"Raw feature KNN, max 2 per artist",19119,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",48977,20,0.8,18,2
+"Raw feature KNN, max 2 per artist",45821,20,0.25,16,2
+"Raw feature KNN, max 2 per artist",74222,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",44993,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",63115,20,0.2,18,2
+"Raw feature KNN, max 2 per artist",61417,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",31394,20,0.35,19,2
+"Raw feature KNN, max 2 per artist",62598,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",56010,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",63240,20,0.5,17,2
+"Raw feature KNN, max 2 per artist",18356,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",68448,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",66130,20,1.0,16,2
+"Raw feature KNN, max 2 per artist",6097,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",58626,20,0.05,18,2
+"Raw feature KNN, max 2 per artist",2984,20,0.3,20,1
+"Raw feature KNN, max 2 per artist",13071,20,0.4,19,2
+"Raw feature KNN, max 2 per artist",13451,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",77601,20,0.15,18,2
+"Raw feature KNN, max 2 per artist",44962,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",7373,20,0.05,17,2
+"Raw feature KNN, max 2 per artist",28232,20,0.25,20,1
+"Raw feature KNN, max 2 per artist",33137,20,0.25,19,2
+"Raw feature KNN, max 2 per artist",15343,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",62445,20,0.5,18,2
+"Raw feature KNN, max 2 per artist",37059,20,0.0,20,1
+"Raw feature KNN, max 2 per artist",34681,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",53515,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",72687,20,0.9,17,2
+"Raw feature KNN, max 2 per artist",71004,20,0.55,16,2
+"Raw feature KNN, max 2 per artist",22920,20,0.35,20,1
+"Raw feature KNN, max 2 per artist",26330,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",13494,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",40587,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",69291,20,0.4,20,1
+"Raw feature KNN, max 2 per artist",10259,20,0.0,18,2
+"Raw feature KNN, max 2 per artist",5418,20,0.3,19,2
+"Raw feature KNN, max 2 per artist",56205,20,0.0,20,1
+"Raw feature KNN, max 2 per artist",64007,20,0.55,19,2
+"Raw feature KNN, max 2 per artist",37232,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",4684,20,0.25,20,1
+"Raw feature KNN, max 2 per artist",19595,20,0.2,18,2
+"Raw feature KNN, max 2 per artist",35213,20,0.65,16,2
+"Raw feature KNN, max 2 per artist",24777,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",56485,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",22474,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",53703,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",64656,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",11282,20,0.7,18,2
+"Raw feature KNN, max 2 per artist",49609,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",37703,20,0.45,19,2
+"Raw feature KNN, max 2 per artist",59571,20,0.3,18,2
+"Raw feature KNN, max 2 per artist",58666,20,0.85,15,2
+"Raw feature KNN, max 2 per artist",37519,20,0.95,17,2
+"Raw feature KNN, max 2 per artist",66941,20,0.35,19,2
+"Raw feature KNN, max 2 per artist",23337,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",8525,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",3636,20,0.25,20,1
+"Raw feature KNN, max 2 per artist",29772,20,0.6,18,2
+"Raw feature KNN, max 2 per artist",11308,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",51343,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",50630,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",25380,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",80579,20,0.5,17,2
+"Raw feature KNN, max 2 per artist",38178,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",40252,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",54924,20,0.4,20,1
+"Raw feature KNN, max 2 per artist",33233,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",71570,20,0.25,19,2
+"Raw feature KNN, max 2 per artist",16276,20,0.2,17,2
+"Raw feature KNN, max 2 per artist",51525,20,0.75,19,2
+"Raw feature KNN, max 2 per artist",29633,20,0.05,20,1
+"Raw feature KNN, max 2 per artist",26652,20,0.05,20,1
+"Raw feature KNN, max 2 per artist",35476,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",59664,20,0.3,20,1
+"Raw feature KNN, max 2 per artist",43961,20,0.65,18,2
+"Raw feature KNN, max 2 per artist",27196,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",17515,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",35619,20,0.0,20,1
+"Raw feature KNN, max 2 per artist",7087,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",45375,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",7551,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",16296,20,0.7,16,2
+"Raw feature KNN, max 2 per artist",46016,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",43741,20,0.05,18,2
+"Raw feature KNN, max 2 per artist",35360,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",22448,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",7778,20,0.1,18,2
+"Raw feature KNN, max 2 per artist",7045,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",65911,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",68680,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",46692,20,0.35,18,2
+"Raw feature KNN, max 2 per artist",27616,20,0.95,16,2
+"Raw feature KNN, max 2 per artist",77527,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",56729,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",39758,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",23962,20,0.95,19,2
+"Raw feature KNN, max 2 per artist",58185,20,0.05,18,2
+"Raw feature KNN, max 2 per artist",717,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",35595,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",61497,20,0.1,18,2
+"Raw feature KNN, max 2 per artist",12962,20,0.55,19,2
+"Raw feature KNN, max 2 per artist",69119,20,0.15,18,2
+"Raw feature KNN, max 2 per artist",33057,20,0.0,20,1
+"Raw feature KNN, max 2 per artist",67010,20,0.55,20,1
+"Raw feature KNN, max 2 per artist",53477,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",77864,20,0.4,18,2
+"Raw feature KNN, max 2 per artist",34115,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",53678,20,0.35,19,2
+"Raw feature KNN, max 2 per artist",37993,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",44507,20,0.1,18,2
+"Raw feature KNN, max 2 per artist",41883,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",55506,20,0.45,18,2
+"Raw feature KNN, max 2 per artist",69132,20,0.8,19,2
+"Raw feature KNN, max 2 per artist",12310,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",73866,20,0.05,18,2
+"Raw feature KNN, max 2 per artist",29372,20,0.25,20,1
+"Raw feature KNN, max 2 per artist",53783,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",36084,20,0.2,17,2
+"Raw feature KNN, max 2 per artist",52279,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",22209,20,0.25,19,2
+"Raw feature KNN, max 2 per artist",18406,20,0.45,19,2
+"Raw feature KNN, max 2 per artist",75571,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",35810,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",54541,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",1994,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",64100,20,0.25,20,1
+"Raw feature KNN, max 2 per artist",26278,20,0.85,18,2
+"Raw feature KNN, max 2 per artist",60547,20,0.0,20,1
+"Raw feature KNN, max 2 per artist",73901,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",62650,20,0.0,18,2
+"Raw feature KNN, max 2 per artist",12808,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",62146,20,0.6,17,2
+"Raw feature KNN, max 2 per artist",45275,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",54737,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",39787,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",19422,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",54054,20,0.55,16,2
+"Raw feature KNN, max 2 per artist",65650,20,0.45,19,2
+"Raw feature KNN, max 2 per artist",78056,20,0.6,20,1
+"Raw feature KNN, max 2 per artist",32258,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",6781,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",9221,20,0.5,18,2
+"Raw feature KNN, max 2 per artist",77443,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",3166,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",60605,20,0.15,19,2
+"Raw feature KNN, max 2 per artist",9588,20,0.3,19,2
+"Raw feature KNN, max 2 per artist",64706,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",56494,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",67732,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",40533,20,0.65,19,2
+"Raw feature KNN, max 2 per artist",62368,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",40124,20,0.0,19,2
+"Raw feature KNN, max 2 per artist",63570,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",37969,20,0.25,20,1
+"Raw feature KNN, max 2 per artist",20002,20,0.7,20,1
+"Raw feature KNN, max 2 per artist",73177,20,0.4,20,1
+"Raw feature KNN, max 2 per artist",6385,20,0.1,18,2
+"Raw feature KNN, max 2 per artist",35181,20,0.25,20,1
+"Raw feature KNN, max 2 per artist",80241,20,0.25,19,2
+"Raw feature KNN, max 2 per artist",45513,20,0.0,17,2
+"Raw feature KNN, max 2 per artist",36141,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",72284,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",67047,20,0.1,18,2
+"Raw feature KNN, max 2 per artist",79322,20,0.3,20,1
+"Raw feature KNN, max 2 per artist",37413,20,0.7,19,2
+"Raw feature KNN, max 2 per artist",61528,20,0.2,20,1
+"Raw feature KNN, max 2 per artist",5091,20,0.35,20,1
+"Raw feature KNN, max 2 per artist",45776,20,0.25,18,2
+"Raw feature KNN, max 2 per artist",12311,20,0.15,20,1
+"Raw feature KNN, max 2 per artist",14730,20,0.35,19,2
+"Raw feature KNN, max 2 per artist",33052,20,0.05,20,1
+"Raw feature KNN, max 2 per artist",35297,20,0.25,18,2
+"Raw feature KNN, max 2 per artist",10249,20,0.05,19,2
+"Raw feature KNN, max 2 per artist",57131,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",81118,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",27945,20,0.6,18,2
+"Raw feature KNN, max 2 per artist",50690,20,0.4,19,2
+"Raw feature KNN, max 2 per artist",55523,20,1.0,18,2
+"Raw feature KNN, max 2 per artist",24830,20,0.35,19,2
+"Raw feature KNN, max 2 per artist",62036,20,0.2,18,2
+"Raw feature KNN, max 2 per artist",29654,20,0.7,17,2
+"Raw feature KNN, max 2 per artist",60723,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",31232,20,0.95,19,2
+"Raw feature KNN, max 2 per artist",66414,20,0.2,19,2
+"Raw feature KNN, max 2 per artist",15711,20,0.1,20,1
+"Raw feature KNN, max 2 per artist",66961,20,0.4,19,2
+"Raw feature KNN, max 2 per artist",2699,20,0.25,19,2
+"Raw feature KNN, max 2 per artist",51336,20,0.1,19,2
+"Raw feature KNN, max 2 per artist",76202,20,0.3,20,1
+"Raw feature KNN, max 2 per artist",10471,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",29911,20,0.35,19,2
+"Raw feature KNN, no artist cap (ablation)",40701,20,0.2,13,7
+"Raw feature KNN, no artist cap (ablation)",36429,20,0.3,20,1
+"Raw feature KNN, no artist cap (ablation)",7318,20,0.9,13,6
+"Raw feature KNN, no artist cap (ablation)",7339,20,0.2,18,2
+"Raw feature KNN, no artist cap (ablation)",28480,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",40727,20,0.0,17,2
+"Raw feature KNN, no artist cap (ablation)",52814,20,0.8,15,4
+"Raw feature KNN, no artist cap (ablation)",19119,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",48977,20,0.75,17,3
+"Raw feature KNN, no artist cap (ablation)",45821,20,0.25,16,2
+"Raw feature KNN, no artist cap (ablation)",74222,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",44993,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",63115,20,0.2,18,2
+"Raw feature KNN, no artist cap (ablation)",61417,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",31394,20,0.3,18,3
+"Raw feature KNN, no artist cap (ablation)",62598,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",56010,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",63240,20,0.6,13,5
+"Raw feature KNN, no artist cap (ablation)",18356,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",68448,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",66130,20,1.0,16,3
+"Raw feature KNN, no artist cap (ablation)",6097,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",58626,20,0.05,18,2
+"Raw feature KNN, no artist cap (ablation)",2984,20,0.3,20,1
+"Raw feature KNN, no artist cap (ablation)",13071,20,0.4,19,2
+"Raw feature KNN, no artist cap (ablation)",13451,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",77601,20,0.15,18,2
+"Raw feature KNN, no artist cap (ablation)",44962,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",7373,20,0.05,17,2
+"Raw feature KNN, no artist cap (ablation)",28232,20,0.25,20,1
+"Raw feature KNN, no artist cap (ablation)",33137,20,0.35,17,4
+"Raw feature KNN, no artist cap (ablation)",15343,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",62445,20,0.5,18,2
+"Raw feature KNN, no artist cap (ablation)",37059,20,0.0,20,1
+"Raw feature KNN, no artist cap (ablation)",34681,20,0.2,19,2
+"Raw feature KNN, no artist cap (ablation)",53515,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",72687,20,0.9,17,2
+"Raw feature KNN, no artist cap (ablation)",71004,20,0.75,11,5
+"Raw feature KNN, no artist cap (ablation)",22920,20,0.35,20,1
+"Raw feature KNN, no artist cap (ablation)",26330,20,0.2,19,2
+"Raw feature KNN, no artist cap (ablation)",13494,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",40587,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",69291,20,0.4,20,1
+"Raw feature KNN, no artist cap (ablation)",10259,20,0.0,18,2
+"Raw feature KNN, no artist cap (ablation)",5418,20,0.3,19,2
+"Raw feature KNN, no artist cap (ablation)",56205,20,0.0,20,1
+"Raw feature KNN, no artist cap (ablation)",64007,20,0.55,19,2
+"Raw feature KNN, no artist cap (ablation)",37232,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",4684,20,0.25,20,1
+"Raw feature KNN, no artist cap (ablation)",19595,20,0.2,17,3
+"Raw feature KNN, no artist cap (ablation)",35213,20,0.65,16,2
+"Raw feature KNN, no artist cap (ablation)",24777,20,0.05,18,3
+"Raw feature KNN, no artist cap (ablation)",56485,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",22474,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",53703,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",64656,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",11282,20,0.7,18,2
+"Raw feature KNN, no artist cap (ablation)",49609,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",37703,20,0.45,19,2
+"Raw feature KNN, no artist cap (ablation)",59571,20,0.3,18,2
+"Raw feature KNN, no artist cap (ablation)",58666,20,0.85,14,3
+"Raw feature KNN, no artist cap (ablation)",37519,20,0.95,17,3
+"Raw feature KNN, no artist cap (ablation)",66941,20,0.35,19,2
+"Raw feature KNN, no artist cap (ablation)",23337,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",8525,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",3636,20,0.25,20,1
+"Raw feature KNN, no artist cap (ablation)",29772,20,0.6,17,3
+"Raw feature KNN, no artist cap (ablation)",11308,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",51343,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",50630,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",25380,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",80579,20,0.65,11,8
+"Raw feature KNN, no artist cap (ablation)",38178,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",40252,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",54924,20,0.4,20,1
+"Raw feature KNN, no artist cap (ablation)",33233,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",71570,20,0.25,19,2
+"Raw feature KNN, no artist cap (ablation)",16276,20,0.25,16,3
+"Raw feature KNN, no artist cap (ablation)",51525,20,0.75,19,2
+"Raw feature KNN, no artist cap (ablation)",29633,20,0.05,20,1
+"Raw feature KNN, no artist cap (ablation)",26652,20,0.05,20,1
+"Raw feature KNN, no artist cap (ablation)",35476,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",59664,20,0.3,20,1
+"Raw feature KNN, no artist cap (ablation)",43961,20,0.7,17,3
+"Raw feature KNN, no artist cap (ablation)",27196,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",17515,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",35619,20,0.0,20,1
+"Raw feature KNN, no artist cap (ablation)",7087,20,0.05,18,3
+"Raw feature KNN, no artist cap (ablation)",45375,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",7551,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",16296,20,0.7,14,5
+"Raw feature KNN, no artist cap (ablation)",46016,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",43741,20,0.05,17,3
+"Raw feature KNN, no artist cap (ablation)",35360,20,0.2,19,2
+"Raw feature KNN, no artist cap (ablation)",22448,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",7778,20,0.1,18,2
+"Raw feature KNN, no artist cap (ablation)",7045,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",65911,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",68680,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",46692,20,0.35,18,2
+"Raw feature KNN, no artist cap (ablation)",27616,20,0.95,14,4
+"Raw feature KNN, no artist cap (ablation)",77527,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",56729,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",39758,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",23962,20,0.95,19,2
+"Raw feature KNN, no artist cap (ablation)",58185,20,0.05,18,2
+"Raw feature KNN, no artist cap (ablation)",717,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",35595,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",61497,20,0.1,18,2
+"Raw feature KNN, no artist cap (ablation)",12962,20,0.5,18,3
+"Raw feature KNN, no artist cap (ablation)",69119,20,0.15,16,4
+"Raw feature KNN, no artist cap (ablation)",33057,20,0.0,20,1
+"Raw feature KNN, no artist cap (ablation)",67010,20,0.55,20,1
+"Raw feature KNN, no artist cap (ablation)",53477,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",77864,20,0.4,18,2
+"Raw feature KNN, no artist cap (ablation)",34115,20,0.0,18,3
+"Raw feature KNN, no artist cap (ablation)",53678,20,0.35,19,2
+"Raw feature KNN, no artist cap (ablation)",37993,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",44507,20,0.1,18,2
+"Raw feature KNN, no artist cap (ablation)",41883,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",55506,20,0.45,17,3
+"Raw feature KNN, no artist cap (ablation)",69132,20,0.8,19,2
+"Raw feature KNN, no artist cap (ablation)",12310,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",73866,20,0.05,18,2
+"Raw feature KNN, no artist cap (ablation)",29372,20,0.25,20,1
+"Raw feature KNN, no artist cap (ablation)",53783,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",36084,20,0.25,16,3
+"Raw feature KNN, no artist cap (ablation)",52279,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",22209,20,0.25,18,3
+"Raw feature KNN, no artist cap (ablation)",18406,20,0.45,19,2
+"Raw feature KNN, no artist cap (ablation)",75571,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",35810,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",54541,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",1994,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",64100,20,0.25,20,1
+"Raw feature KNN, no artist cap (ablation)",26278,20,0.85,18,2
+"Raw feature KNN, no artist cap (ablation)",60547,20,0.0,20,1
+"Raw feature KNN, no artist cap (ablation)",73901,20,0.2,19,2
+"Raw feature KNN, no artist cap (ablation)",62650,20,0.0,18,2
+"Raw feature KNN, no artist cap (ablation)",12808,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",62146,20,0.75,13,7
+"Raw feature KNN, no artist cap (ablation)",45275,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",54737,20,0.2,19,2
+"Raw feature KNN, no artist cap (ablation)",39787,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",19422,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",54054,20,0.75,13,5
+"Raw feature KNN, no artist cap (ablation)",65650,20,0.5,18,3
+"Raw feature KNN, no artist cap (ablation)",78056,20,0.6,20,1
+"Raw feature KNN, no artist cap (ablation)",32258,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",6781,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",9221,20,0.5,18,2
+"Raw feature KNN, no artist cap (ablation)",77443,20,0.2,19,2
+"Raw feature KNN, no artist cap (ablation)",3166,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",60605,20,0.15,19,2
+"Raw feature KNN, no artist cap (ablation)",9588,20,0.3,19,2
+"Raw feature KNN, no artist cap (ablation)",64706,20,0.05,18,3
+"Raw feature KNN, no artist cap (ablation)",56494,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",67732,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",40533,20,0.65,19,2
+"Raw feature KNN, no artist cap (ablation)",62368,20,0.05,18,3
+"Raw feature KNN, no artist cap (ablation)",40124,20,0.0,19,2
+"Raw feature KNN, no artist cap (ablation)",63570,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",37969,20,0.25,20,1
+"Raw feature KNN, no artist cap (ablation)",20002,20,0.7,20,1
+"Raw feature KNN, no artist cap (ablation)",73177,20,0.4,20,1
+"Raw feature KNN, no artist cap (ablation)",6385,20,0.1,18,2
+"Raw feature KNN, no artist cap (ablation)",35181,20,0.25,20,1
+"Raw feature KNN, no artist cap (ablation)",80241,20,0.25,19,2
+"Raw feature KNN, no artist cap (ablation)",45513,20,0.0,16,3
+"Raw feature KNN, no artist cap (ablation)",36141,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",72284,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",67047,20,0.1,18,2
+"Raw feature KNN, no artist cap (ablation)",79322,20,0.3,20,1
+"Raw feature KNN, no artist cap (ablation)",37413,20,0.7,18,3
+"Raw feature KNN, no artist cap (ablation)",61528,20,0.2,20,1
+"Raw feature KNN, no artist cap (ablation)",5091,20,0.35,20,1
+"Raw feature KNN, no artist cap (ablation)",45776,20,0.25,18,2
+"Raw feature KNN, no artist cap (ablation)",12311,20,0.15,20,1
+"Raw feature KNN, no artist cap (ablation)",14730,20,0.35,19,2
+"Raw feature KNN, no artist cap (ablation)",33052,20,0.05,20,1
+"Raw feature KNN, no artist cap (ablation)",35297,20,0.25,18,2
+"Raw feature KNN, no artist cap (ablation)",10249,20,0.05,19,2
+"Raw feature KNN, no artist cap (ablation)",57131,20,0.2,19,2
+"Raw feature KNN, no artist cap (ablation)",81118,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",27945,20,0.6,18,2
+"Raw feature KNN, no artist cap (ablation)",50690,20,0.4,19,2
+"Raw feature KNN, no artist cap (ablation)",55523,20,1.0,18,2
+"Raw feature KNN, no artist cap (ablation)",24830,20,0.35,19,2
+"Raw feature KNN, no artist cap (ablation)",62036,20,0.2,18,2
+"Raw feature KNN, no artist cap (ablation)",29654,20,0.7,17,2
+"Raw feature KNN, no artist cap (ablation)",60723,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",31232,20,0.95,19,2
+"Raw feature KNN, no artist cap (ablation)",66414,20,0.15,17,4
+"Raw feature KNN, no artist cap (ablation)",15711,20,0.1,20,1
+"Raw feature KNN, no artist cap (ablation)",66961,20,0.4,19,2
+"Raw feature KNN, no artist cap (ablation)",2699,20,0.25,19,2
+"Raw feature KNN, no artist cap (ablation)",51336,20,0.1,19,2
+"Raw feature KNN, no artist cap (ablation)",76202,20,0.3,20,1
+"Raw feature KNN, no artist cap (ablation)",10471,20,0.15,20,1
+Random songs,29911,20,0.0,20,1
+Random songs,40701,20,0.15,20,1
+Random songs,36429,20,0.1,20,1
+Random songs,7318,20,0.1,20,1
+Random songs,7339,20,0.1,20,1
+Random songs,28480,20,0.05,20,1
+Random songs,40727,20,0.1,20,1
+Random songs,52814,20,0.1,20,1
+Random songs,19119,20,0.2,20,1
+Random songs,48977,20,0.1,20,1
+Random songs,45821,20,0.0,20,1
+Random songs,74222,20,0.05,20,1
+Random songs,44993,20,0.05,20,1
+Random songs,63115,20,0.1,20,1
+Random songs,61417,20,0.0,20,1
+Random songs,31394,20,0.15,20,1
+Random songs,62598,20,0.2,20,1
+Random songs,56010,20,0.15,20,1
+Random songs,63240,20,0.1,20,1
+Random songs,18356,20,0.1,20,1
+Random songs,68448,20,0.0,20,1
+Random songs,66130,20,0.05,20,1
+Random songs,6097,20,0.0,20,1
+Random songs,58626,20,0.1,20,1
+Random songs,2984,20,0.1,20,1
+Random songs,13071,20,0.05,20,1
+Random songs,13451,20,0.15,20,1
+Random songs,77601,20,0.0,20,1
+Random songs,44962,20,0.25,20,1
+Random songs,7373,20,0.1,20,1
+Random songs,28232,20,0.25,20,1
+Random songs,33137,20,0.15,20,1
+Random songs,15343,20,0.15,20,1
+Random songs,62445,20,0.05,20,1
+Random songs,37059,20,0.05,20,1
+Random songs,34681,20,0.1,20,1
+Random songs,53515,20,0.05,20,1
+Random songs,72687,20,0.0,20,1
+Random songs,71004,20,0.2,19,2
+Random songs,22920,20,0.15,20,1
+Random songs,26330,20,0.05,20,1
+Random songs,13494,20,0.0,20,1
+Random songs,40587,20,0.1,20,1
+Random songs,69291,20,0.05,20,1
+Random songs,10259,20,0.05,20,1
+Random songs,5418,20,0.05,20,1
+Random songs,56205,20,0.0,20,1
+Random songs,64007,20,0.1,20,1
+Random songs,37232,20,0.25,20,1
+Random songs,4684,20,0.05,20,1
+Random songs,19595,20,0.15,20,1
+Random songs,35213,20,0.15,20,1
+Random songs,24777,20,0.05,20,1
+Random songs,56485,20,0.05,20,1
+Random songs,22474,20,0.2,20,1
+Random songs,53703,20,0.15,20,1
+Random songs,64656,20,0.1,20,1
+Random songs,11282,20,0.15,20,1
+Random songs,49609,20,0.2,20,1
+Random songs,37703,20,0.15,20,1
+Random songs,59571,20,0.15,20,1
+Random songs,58666,20,0.1,20,1
+Random songs,37519,20,0.1,20,1
+Random songs,66941,20,0.05,20,1
+Random songs,23337,20,0.15,20,1
+Random songs,8525,20,0.3,19,2
+Random songs,3636,20,0.2,20,1
+Random songs,29772,20,0.0,20,1
+Random songs,11308,20,0.2,20,1
+Random songs,51343,20,0.0,20,1
+Random songs,50630,20,0.05,20,1
+Random songs,25380,20,0.1,20,1
+Random songs,80579,20,0.15,20,1
+Random songs,38178,20,0.0,20,1
+Random songs,40252,20,0.2,20,1
+Random songs,54924,20,0.1,20,1
+Random songs,33233,20,0.05,20,1
+Random songs,71570,20,0.0,20,1
+Random songs,16276,20,0.3,20,1
+Random songs,51525,20,0.1,20,1
+Random songs,29633,20,0.15,20,1
+Random songs,26652,20,0.0,20,1
+Random songs,35476,20,0.1,20,1
+Random songs,59664,20,0.15,20,1
+Random songs,43961,20,0.1,20,1
+Random songs,27196,20,0.15,19,2
+Random songs,17515,20,0.1,20,1
+Random songs,35619,20,0.05,20,1
+Random songs,7087,20,0.2,20,1
+Random songs,45375,20,0.1,20,1
+Random songs,7551,20,0.1,20,1
+Random songs,16296,20,0.05,20,1
+Random songs,46016,20,0.05,20,1
+Random songs,43741,20,0.05,20,1
+Random songs,35360,20,0.05,19,2
+Random songs,22448,20,0.05,20,1
+Random songs,7778,20,0.05,20,1
+Random songs,7045,20,0.1,20,1
+Random songs,65911,20,0.05,20,1
+Random songs,68680,20,0.05,20,1
+Random songs,46692,20,0.15,20,1
+Random songs,27616,20,0.15,20,1
+Random songs,77527,20,0.2,20,1
+Random songs,56729,20,0.05,20,1
+Random songs,39758,20,0.05,20,1
+Random songs,23962,20,0.05,20,1
+Random songs,58185,20,0.2,20,1
+Random songs,717,20,0.0,20,1
+Random songs,35595,20,0.05,20,1
+Random songs,61497,20,0.2,20,1
+Random songs,12962,20,0.05,20,1
+Random songs,69119,20,0.05,20,1
+Random songs,33057,20,0.05,20,1
+Random songs,67010,20,0.2,20,1
+Random songs,53477,20,0.05,20,1
+Random songs,77864,20,0.05,20,1
+Random songs,34115,20,0.05,20,1
+Random songs,53678,20,0.0,20,1
+Random songs,37993,20,0.0,20,1
+Random songs,44507,20,0.1,20,1
+Random songs,41883,20,0.2,20,1
+Random songs,55506,20,0.0,20,1
+Random songs,69132,20,0.25,20,1
+Random songs,12310,20,0.2,20,1
+Random songs,73866,20,0.0,20,1
+Random songs,29372,20,0.1,20,1
+Random songs,53783,20,0.1,20,1
+Random songs,36084,20,0.25,19,2
+Random songs,52279,20,0.1,20,1
+Random songs,22209,20,0.05,20,1
+Random songs,18406,20,0.05,20,1
+Random songs,75571,20,0.0,19,2
+Random songs,35810,20,0.05,19,2
+Random songs,54541,20,0.2,20,1
+Random songs,1994,20,0.15,20,1
+Random songs,64100,20,0.2,20,1
+Random songs,26278,20,0.15,20,1
+Random songs,60547,20,0.05,20,1
+Random songs,73901,20,0.15,20,1
+Random songs,62650,20,0.0,20,1
+Random songs,12808,20,0.05,20,1
+Random songs,62146,20,0.15,20,1
+Random songs,45275,20,0.05,20,1
+Random songs,54737,20,0.2,20,1
+Random songs,39787,20,0.0,20,1
+Random songs,19422,20,0.1,20,1
+Random songs,54054,20,0.05,20,1
+Random songs,65650,20,0.1,20,1
+Random songs,78056,20,0.15,20,1
+Random songs,32258,20,0.05,20,1
+Random songs,6781,20,0.15,20,1
+Random songs,9221,20,0.05,20,1
+Random songs,77443,20,0.1,20,1
+Random songs,3166,20,0.05,20,1
+Random songs,60605,20,0.05,20,1
+Random songs,9588,20,0.1,19,2
+Random songs,64706,20,0.0,20,1
+Random songs,56494,20,0.2,20,1
+Random songs,67732,20,0.15,20,1
+Random songs,40533,20,0.1,20,1
+Random songs,62368,20,0.1,19,2
+Random songs,40124,20,0.0,20,1
+Random songs,63570,20,0.05,20,1
+Random songs,37969,20,0.0,19,2
+Random songs,20002,20,0.15,20,1
+Random songs,73177,20,0.2,20,1
+Random songs,6385,20,0.05,20,1
+Random songs,35181,20,0.15,20,1
+Random songs,80241,20,0.05,20,1
+Random songs,45513,20,0.25,20,1
+Random songs,36141,20,0.1,20,1
+Random songs,72284,20,0.2,20,1
+Random songs,67047,20,0.15,20,1
+Random songs,79322,20,0.1,20,1
+Random songs,37413,20,0.2,19,2
+Random songs,61528,20,0.05,20,1
+Random songs,5091,20,0.15,20,1
+Random songs,45776,20,0.25,20,1
+Random songs,12311,20,0.2,20,1
+Random songs,14730,20,0.15,20,1
+Random songs,33052,20,0.05,20,1
+Random songs,35297,20,0.25,20,1
+Random songs,10249,20,0.05,20,1
+Random songs,57131,20,0.1,20,1
+Random songs,81118,20,0.05,20,1
+Random songs,27945,20,0.1,20,1
+Random songs,50690,20,0.15,20,1
+Random songs,55523,20,0.1,20,1
+Random songs,24830,20,0.25,20,1
+Random songs,62036,20,0.05,20,1
+Random songs,29654,20,0.05,20,1
+Random songs,60723,20,0.2,20,1
+Random songs,31232,20,0.1,20,1
+Random songs,66414,20,0.05,20,1
+Random songs,15711,20,0.15,20,1
+Random songs,66961,20,0.05,20,1
+Random songs,2699,20,0.0,20,1
+Random songs,51336,20,0.15,20,1
+Random songs,76202,20,0.15,20,1
+Random songs,10471,20,0.0,20,1
+Top 20 most popular songs,29911,20,0.2,19,2
+Top 20 most popular songs,40701,20,0.05,19,2
+Top 20 most popular songs,36429,20,0.05,19,2
+Top 20 most popular songs,7318,20,0.05,19,2
+Top 20 most popular songs,7339,20,0.35,19,2
+Top 20 most popular songs,28480,20,0.1,19,2
+Top 20 most popular songs,40727,20,0.0,19,2
+Top 20 most popular songs,52814,20,0.1,19,2
+Top 20 most popular songs,19119,20,0.2,19,2
+Top 20 most popular songs,48977,20,0.1,19,2
+Top 20 most popular songs,45821,20,0.0,19,2
+Top 20 most popular songs,74222,20,0.15,19,2
+Top 20 most popular songs,44993,20,0.2,19,2
+Top 20 most popular songs,63115,20,0.35,19,2
+Top 20 most popular songs,61417,20,0.0,19,2
+Top 20 most popular songs,31394,20,0.1,19,2
+Top 20 most popular songs,62598,20,0.15,19,2
+Top 20 most popular songs,56010,20,0.0,19,2
+Top 20 most popular songs,63240,20,0.05,19,2
+Top 20 most popular songs,18356,20,0.0,19,2
+Top 20 most popular songs,68448,20,0.1,19,2
+Top 20 most popular songs,66130,20,0.15,19,2
+Top 20 most popular songs,6097,20,0.1,19,2
+Top 20 most popular songs,58626,20,0.0,19,2
+Top 20 most popular songs,2984,20,0.0,19,2
+Top 20 most popular songs,13071,20,0.0,19,2
+Top 20 most popular songs,13451,20,0.05,19,2
+Top 20 most popular songs,77601,20,0.0,19,2
+Top 20 most popular songs,44962,20,0.05,19,2
+Top 20 most popular songs,7373,20,0.05,19,2
+Top 20 most popular songs,28232,20,0.05,19,2
+Top 20 most popular songs,33137,20,0.05,19,2
+Top 20 most popular songs,15343,20,0.0,19,2
+Top 20 most popular songs,62445,20,0.0,19,2
+Top 20 most popular songs,37059,20,0.15,19,2
+Top 20 most popular songs,34681,20,0.05,19,2
+Top 20 most popular songs,53515,20,0.15,19,2
+Top 20 most popular songs,72687,20,0.1,19,2
+Top 20 most popular songs,71004,20,0.05,19,2
+Top 20 most popular songs,22920,20,0.05,19,2
+Top 20 most popular songs,26330,20,0.2,19,2
+Top 20 most popular songs,13494,20,0.0,19,2
+Top 20 most popular songs,40587,20,0.2,19,2
+Top 20 most popular songs,69291,20,0.2,19,2
+Top 20 most popular songs,10259,20,0.1,19,2
+Top 20 most popular songs,5418,20,0.05,19,2
+Top 20 most popular songs,56205,20,0.0,19,2
+Top 20 most popular songs,64007,20,0.0,19,2
+Top 20 most popular songs,37232,20,0.35,19,2
+Top 20 most popular songs,4684,20,0.2,19,2
+Top 20 most popular songs,19595,20,0.0,19,2
+Top 20 most popular songs,35213,20,0.1,19,2
+Top 20 most popular songs,24777,20,0.05,19,2
+Top 20 most popular songs,56485,20,0.1,19,2
+Top 20 most popular songs,22474,20,0.0,19,2
+Top 20 most popular songs,53703,20,0.0,19,2
+Top 20 most popular songs,64656,20,0.05,19,2
+Top 20 most popular songs,11282,20,0.1,19,2
+Top 20 most popular songs,49609,20,0.05,19,2
+Top 20 most popular songs,37703,20,0.15,19,2
+Top 20 most popular songs,59571,20,0.2,19,2
+Top 20 most popular songs,58666,20,0.15,19,2
+Top 20 most popular songs,37519,20,0.0,19,2
+Top 20 most popular songs,66941,20,0.0,19,2
+Top 20 most popular songs,23337,20,0.1,19,2
+Top 20 most popular songs,8525,20,0.15,19,2
+Top 20 most popular songs,3636,20,0.15,19,2
+Top 20 most popular songs,29772,20,0.1,19,2
+Top 20 most popular songs,11308,20,0.0,19,2
+Top 20 most popular songs,51343,20,0.1,19,2
+Top 20 most popular songs,50630,20,0.0,19,2
+Top 20 most popular songs,25380,20,0.05,19,2
+Top 20 most popular songs,80579,20,0.05,19,2
+Top 20 most popular songs,38178,20,0.05,19,2
+Top 20 most popular songs,40252,20,0.05,19,2
+Top 20 most popular songs,54924,20,0.0,19,2
+Top 20 most popular songs,33233,20,0.35,19,2
+Top 20 most popular songs,71570,20,0.1,19,2
+Top 20 most popular songs,16276,20,0.05,19,2
+Top 20 most popular songs,51525,20,0.0,19,2
+Top 20 most popular songs,29633,20,0.0,19,2
+Top 20 most popular songs,26652,20,0.0,19,2
+Top 20 most popular songs,35476,20,0.1,19,2
+Top 20 most popular songs,59664,20,0.05,19,2
+Top 20 most popular songs,43961,20,0.1,19,2
+Top 20 most popular songs,27196,20,0.15,19,2
+Top 20 most popular songs,17515,20,0.15,19,2
+Top 20 most popular songs,35619,20,0.0,19,2
+Top 20 most popular songs,7087,20,0.15,19,2
+Top 20 most popular songs,45375,20,0.05,19,2
+Top 20 most popular songs,7551,20,0.05,19,2
+Top 20 most popular songs,16296,20,0.1,19,2
+Top 20 most popular songs,46016,20,0.1,19,2
+Top 20 most popular songs,43741,20,0.0,19,2
+Top 20 most popular songs,35360,20,0.05,19,2
+Top 20 most popular songs,22448,20,0.15,19,2
+Top 20 most popular songs,7778,20,0.2,19,2
+Top 20 most popular songs,7045,20,0.05,19,2
+Top 20 most popular songs,65911,20,0.0,19,2
+Top 20 most popular songs,68680,20,0.0,19,2
+Top 20 most popular songs,46692,20,0.2,19,2
+Top 20 most popular songs,27616,20,0.15,19,2
+Top 20 most popular songs,77527,20,0.0,19,2
+Top 20 most popular songs,56729,20,0.1,19,2
+Top 20 most popular songs,39758,20,0.0,19,2
+Top 20 most popular songs,23962,20,0.1,19,2
+Top 20 most popular songs,58185,20,0.2,19,2
+Top 20 most popular songs,717,20,0.2,19,2
+Top 20 most popular songs,35595,20,0.2,19,2
+Top 20 most popular songs,61497,20,0.1,19,2
+Top 20 most popular songs,12962,20,0.15,19,2
+Top 20 most popular songs,69119,20,0.15,19,2
+Top 20 most popular songs,33057,20,0.05,19,2
+Top 20 most popular songs,67010,20,0.35,19,2
+Top 20 most popular songs,53477,20,0.1,19,2
+Top 20 most popular songs,77864,20,0.05,19,2
+Top 20 most popular songs,34115,20,0.1,19,2
+Top 20 most popular songs,53678,20,0.0,19,2
+Top 20 most popular songs,37993,20,0.0,19,2
+Top 20 most popular songs,44507,20,0.05,19,2
+Top 20 most popular songs,41883,20,0.05,19,2
+Top 20 most popular songs,55506,20,0.1,19,2
+Top 20 most popular songs,69132,20,0.35,19,2
+Top 20 most popular songs,12310,20,0.2,19,2
+Top 20 most popular songs,73866,20,0.2,19,2
+Top 20 most popular songs,29372,20,0.05,19,2
+Top 20 most popular songs,53783,20,0.2,19,2
+Top 20 most popular songs,36084,20,0.0,19,2
+Top 20 most popular songs,52279,20,0.05,19,2
+Top 20 most popular songs,22209,20,0.35,19,2
+Top 20 most popular songs,18406,20,0.0,19,2
+Top 20 most popular songs,75571,20,0.2,19,2
+Top 20 most popular songs,35810,20,0.05,19,2
+Top 20 most popular songs,54541,20,0.15,19,2
+Top 20 most popular songs,1994,20,0.2,19,2
+Top 20 most popular songs,64100,20,0.05,19,2
+Top 20 most popular songs,26278,20,0.0,19,2
+Top 20 most popular songs,60547,20,0.1,19,2
+Top 20 most popular songs,73901,20,0.05,19,2
+Top 20 most popular songs,62650,20,0.0,19,2
+Top 20 most popular songs,12808,20,0.05,19,2
+Top 20 most popular songs,62146,20,0.0,19,2
+Top 20 most popular songs,45275,20,0.15,19,2
+Top 20 most popular songs,54737,20,0.35,19,2
+Top 20 most popular songs,39787,20,0.0,19,2
+Top 20 most popular songs,19422,20,0.05,19,2
+Top 20 most popular songs,54054,20,0.1,19,2
+Top 20 most popular songs,65650,20,0.05,19,2
+Top 20 most popular songs,78056,20,0.0,19,2
+Top 20 most popular songs,32258,20,0.1,19,2
+Top 20 most popular songs,6781,20,0.0,19,2
+Top 20 most popular songs,9221,20,0.15,19,2
+Top 20 most popular songs,77443,20,0.15,19,2
+Top 20 most popular songs,3166,20,0.1,19,2
+Top 20 most popular songs,60605,20,0.05,19,2
+Top 20 most popular songs,9588,20,0.05,19,2
+Top 20 most popular songs,64706,20,0.0,19,2
+Top 20 most popular songs,56494,20,0.05,19,2
+Top 20 most popular songs,67732,20,0.05,19,2
+Top 20 most popular songs,40533,20,0.1,19,2
+Top 20 most popular songs,62368,20,0.05,19,2
+Top 20 most popular songs,40124,20,0.1,19,2
+Top 20 most popular songs,63570,20,0.0,19,2
+Top 20 most popular songs,37969,20,0.05,19,2
+Top 20 most popular songs,20002,20,0.35,19,2
+Top 20 most popular songs,73177,20,0.15,19,2
+Top 20 most popular songs,6385,20,0.0,19,2
+Top 20 most popular songs,35181,20,0.35,19,2
+Top 20 most popular songs,80241,20,0.05,19,2
+Top 20 most popular songs,45513,20,0.2,19,2
+Top 20 most popular songs,36141,20,0.0,19,2
+Top 20 most popular songs,72284,20,0.35,19,2
+Top 20 most popular songs,67047,20,0.05,19,2
+Top 20 most popular songs,79322,20,0.15,19,2
+Top 20 most popular songs,37413,20,0.15,19,2
+Top 20 most popular songs,61528,20,0.1,19,2
+Top 20 most popular songs,5091,20,0.0,19,2
+Top 20 most popular songs,45776,20,0.35,19,2
+Top 20 most popular songs,12311,20,0.05,19,2
+Top 20 most popular songs,14730,20,0.15,19,2
+Top 20 most popular songs,33052,20,0.0,19,2
+Top 20 most popular songs,35297,20,0.15,19,2
+Top 20 most popular songs,10249,20,0.05,19,2
+Top 20 most popular songs,57131,20,0.2,19,2
+Top 20 most popular songs,81118,20,0.15,19,2
+Top 20 most popular songs,27945,20,0.15,19,2
+Top 20 most popular songs,50690,20,0.0,19,2
+Top 20 most popular songs,55523,20,0.0,19,2
+Top 20 most popular songs,24830,20,0.15,19,2
+Top 20 most popular songs,62036,20,0.35,19,2
+Top 20 most popular songs,29654,20,0.1,19,2
+Top 20 most popular songs,60723,20,0.05,19,2
+Top 20 most popular songs,31232,20,0.1,19,2
+Top 20 most popular songs,66414,20,0.05,19,2
+Top 20 most popular songs,15711,20,0.0,19,2
+Top 20 most popular songs,66961,20,0.05,19,2
+Top 20 most popular songs,2699,20,0.2,19,2
+Top 20 most popular songs,51336,20,0.1,19,2
+Top 20 most popular songs,76202,20,0.05,19,2
+Top 20 most popular songs,10471,20,0.15,19,2
