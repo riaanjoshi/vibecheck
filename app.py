@@ -229,7 +229,11 @@ def taste_test():
 
 # ============================================================================ page
 load_secrets()
-eng = engine()
+try:
+    eng = engine()
+except RuntimeError as e:
+    st.error(f"VibeCheck couldn't load its data. {e}")
+    st.stop()
 st.title("🎧 VibeCheck")
 tab_what, tab_how, tab_demo = st.tabs(["What this is", "How it works", "Demo"],
                                       default="Demo" if DEEP_LINK else "What this is")
