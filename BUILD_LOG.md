@@ -822,3 +822,28 @@ Wording only: no code logic, model or result changed.
 - **My mistake:** while testing (b) I created a fake local response `GHOST.csv` (listener "GHOST", not marked as a test), and my local test sync uploaded it to the real dataset before I removed it. It would have counted as a listener.
 - **Cleanup:** pushed the fix, loaded the live app so it switched to the new code, waited ~2 minutes for its sync to settle, then deleted `final/2026-12-02T004610_6fa87604.csv` (TEST, 7 rows) and `final/GHOST.csv` (GHOST, 1 row) at 00:59–01:00 UTC. Rechecked about 4 minutes later: no new commits, only `final/2026-12-02T002455_867853b5.csv` (STORAGE-CHECK, 2 rows, `is_test=True`, never counted) remains.
 - **Live confirmation (Chrome):** "What we found" shows the new bullets (0.274 vs 0.258; 6/8 vs 7/8; taste test in progress), "How it works" step 3 shows the target/blend/8-of-20 wording, and the taste test shows **"Results so far: 0 real listeners"**.
+
+---
+
+## Listener review completed (Dec 1, 2026)
+
+The blind listener taste test finished with real respondents. **14 listeners, 123 judgments.** Preference: learned-fingerprint playlists **62 (50%)**, raw-feature playlists **54 (44%)**, no preference **7 (6%)**.
+
+Per prompt (learned / no preference / raw): furious after losing the championship 7/3/8 - getting ready for a night out 9/1/8 - late night coding session 13/0/5 - lazy beach afternoon 11/2/5 - melancholy and sleepy on a cold night 8/0/10 - mellow but productive library afternoon 7/1/10 - missing someone who moved away 7/0/8.
+
+Read: listeners lean the same way as the seed-song genre metric, a small edge for the fingerprints rather than a decisive one. The caveat stands: a small, indicative check, not a statistically powered test.
+
+Updates made from this result:
+1. `results/final_summary.md` - listener-review item now records the sample size, the 62/54/7 breakdown and the per-prompt table; the fingerprints decision changed from provisional to decided, supported by both the genre metric and the listener check.
+2. `VibeCheck_Presentation.pptx` - Slide 1 agenda row 1, Slide 2 takeaway 3 (now 50% vs 44%), Slide 6 takeaway 3 (verdict no longer provisional), Slide 8 "The ask" column.
+3. `app.py` - the third "What we found" bullet now states the listener result instead of "in progress".
+
+**Nothing was retrained or re-evaluated.** No model, no split, no prompt set and no metric changed; this entry records a result that was collected, not computed.
+
+---
+
+## "Site won't load" check + keep-awake (Dec 2, 2026)
+
+- **Diagnosis:** the live app was up the whole time. Through public DNS (1.1.1.1 → 35.201.127.49) `/_stcore/health` returned `ok` (HTTP 200), app status 5 (running), `viewerAuthEnabled: false` (public). On this Mac the domain resolves to 146.112.61.110 with a certificate issued by "Cisco Umbrella Secondary SubCA": the Cisco Secure Client / Umbrella DNS filter on this laptop or network blocks `vibecheck-12345.streamlit.app`, which Chrome shows as a "Privacy error". Not an app failure; not something to switch off from here.
+- **Keep-awake:** free Streamlit Cloud apps sleep after ~12 h without visitors. Added `.github/workflows/keep-awake.yml` (every 4 h + manual run) and `scripts/keep_awake.py` (headless Chromium opens the app, presses "Yes, get this app back up" if asleep, fails the run if the app doesn't render, so GitHub emails the owner). Infrastructure only; no model, result or app logic changed.
+- **Push blocked:** GitHub refused the workflow file because the `gh` login lacks the `workflow` scope; the owner refreshes it with `gh auth refresh -h github.com -s workflow`, then the commit is pushed.

@@ -7,7 +7,7 @@ Final evaluation run on 2026-12-01 after unlocking the 8 final prompts (`FINAL_E
 
 ## Verdicts
 
-### Raw features vs learned fingerprints: carry forward the learned fingerprints (provisional)
+### Raw features vs learned fingerprints: carry forward the learned fingerprints (decided)
 
 | Evidence (same seeds, same prompts) | Raw features | Learned fingerprints |
 |---|---|---|
@@ -18,7 +18,7 @@ Final evaluation run on 2026-12-01 after unlocking the 8 final prompts (`FINAL_E
 | Picks shared between the two spaces | 5–12 of 20 per prompt, 6.75 of 20 per seed | |
 | Random / most-popular baselines, genre relevance | 0.102 / 0.096 | |
 
-The learned fingerprints win on the one automatic metric that isn't circular (seed-song genre relevance), by a small margin (+0.016), at no cost to artist diversity. They also never do worse on the consistency check. The trade-off: they pull picks toward one genre cluster (angry: 8 → 12 metal tracks; "mellow but productive": 9 of 15 new picks are latin/tango). That makes playlists more coherent but less varied, and whether listeners like that can only be settled by the listener review. **Decision: carry the learned fingerprints forward as the representation, provisionally, and confirm with the blind listener review before the presentation.** The app keeps both representations behind a toggle and a side-by-side compare view.
+The learned fingerprints win on the one automatic metric that isn't circular (seed-song genre relevance), by a small margin (+0.016), at no cost to artist diversity. They also never do worse on the consistency check. The trade-off: they pull picks toward one genre cluster (angry: 8 → 12 metal tracks; "mellow but productive": 9 of 15 new picks are latin/tango). That makes playlists more coherent but less varied, and the blind listener review has now settled whether listeners like it. **Decision: carry the learned fingerprints forward as the representation. The decision is supported by both independent checks: seed-song genre relevance (0.274 vs 0.258) and the blind listener review (learned 62, raw 54, no preference 7, of 123 judgments).** The app keeps both representations behind a toggle and a side-by-side compare view.
 
 ### Keyword matcher vs sentence model: the sentence model's dev-set win did not hold on the locked final prompts
 
@@ -33,7 +33,27 @@ The learned fingerprints win on the one automatic metric that isn't circular (se
 
 ### Listener review (independent check)
 
-**Not yet run with real listeners: sample size 0.** The pipeline is complete and tested end to end (pair generator, blind A/B order, printable form `listener_form_final.md`, the taste test at the bottom of the app's Demo tab, and a summary that states the sample size). The only responses so far are **simulated test data** (6 simulated listeners × 7 prompts = 42 judgments, labeled SIMULATED, not a result). To finish: have 5–10 classmates do the taste test (Demo tab, or scan the QR code) with the **final** prompt set (7 blind pairs: the 8 final prompts minus one duplicate sleep playlist), then run `python -m src.listener_review --set final --summarize`. That prints wins per method with "N listeners × 7 prompts = K judgments".
+**Completed: 14 listeners, 123 judgments.** Blind pairwise preference between the raw-feature and the learned-fingerprint playlist for the same prompt (order randomized, method hidden), run on the final prompt set (7 blind pairs: the 8 final prompts minus one duplicate sleep playlist).
+
+| Method | Wins | Share of judgments |
+|---|---|---|
+| learned | 62 | 50% |
+| raw | 54 | 44% |
+| no preference | 7 | 6% |
+
+Per prompt (number of listeners preferring each):
+
+| prompt | learned | no preference | raw |
+|---|---|---|---|
+| furious after losing the championship | 7 | 3 | 8 |
+| getting ready for a night out | 9 | 1 | 8 |
+| late night coding session | 13 | 0 | 5 |
+| lazy beach afternoon | 11 | 2 | 5 |
+| melancholy and sleepy on a cold night | 8 | 0 | 10 |
+| mellow but productive library afternoon | 7 | 1 | 10 |
+| missing someone who moved away | 7 | 0 | 8 |
+
+Listeners lean the same way as the genre metric: a small edge for the fingerprints, not a decisive one. With 123 judgments from 14 people this is **a small, indicative check, not a statistically powered test.** The earlier simulated responses (6 simulated listeners, labeled SIMULATED) were never counted as a result.
 
 ### Known failure modes
 
@@ -65,7 +85,7 @@ The learned fingerprints win on the one automatic metric that isn't circular (se
 
 1. **Show what changes with learned song features instead of the original audio features.** See the "what actually changed" section of `table_raw_vs_learned_final.md` and the side-by-side compare view in the app's Demo tab. Only 5–12 of 20 picks stay the same. Learned playlists concentrate on one genre cluster (angry: metal 8 → 12; "mellow but productive afternoon at the library": 15 picks change and 9 are latin/tango, with energy 0.30 → 0.38 and instrumentalness 0.72 → 0.43). Seed-song genre relevance rises 0.258 → 0.274, and artist diversity is unchanged.
 2. **Same mood prompt for keyword vs sentence; include "chill but focused"; how you decide a mixed playlist fits both parts.** Table (a) runs both matchers on the same 10 dev and 8 final prompts, in both song spaces. "chill but focused" → chill + focus with both matchers (the sentence model splits the prompt into "chill" | "focused" and matches each clause). **Fitting both parts:** the target is the average of the two mood targets, and the builder must place ≥ 8 of the 20 picks inside **each** mood's energy/valence box, widening a box only if the 200 nearest candidates can't fill it (and saying so). Fit is reported **per part**, never as one blended number: raw chill 11/20 · focus 8/20, learned chill 14/20 · focus 8/20. Without this rule, focus would have been only 3/20 (raw) and 5/20 (learned). On the final set, "mellow but productive afternoon at the library" gives chill 0.55 · focus 0.40 (raw), and "melancholy and sleepy on a cold night" gives sad 0.40 · sleep 0.50 (raw).
-3. **Short playlist example; the comedy filter; boxes check consistency, a listener review is the separate check.** The app preloads "chill but focused" (e.g. #1 "ハイキング" by Hirofumi Nakamura, match 0.974, "instrumentalness 0.43 vs target 0.43; tempo 104 vs target 105; loudness −11.1 dB vs target −10.5 dB", with a Spotify link). **Comedy filter:** every playlist drops any track listed under comedy, in any of its genre listings, and any track with speechiness > 0.66, before the 2-per-artist cap (993 comedy tracks and 861 high-speechiness tracks in the catalog). The "Filtered out, and why" section of the app's Demo tab shows an example: "Best Love" by Steve Martin; Steep Canyon Rangers; Paul McCartney, stored as bluegrass but also listed under comedy. Box fit is labeled a consistency check everywhere; the blind listener review is the separate check (pipeline ready; sample size so far 0 real listeners).
+3. **Short playlist example; the comedy filter; boxes check consistency, a listener review is the separate check.** The app preloads "chill but focused" (e.g. #1 "ハイキング" by Hirofumi Nakamura, match 0.974, "instrumentalness 0.43 vs target 0.43; tempo 104 vs target 105; loudness −11.1 dB vs target −10.5 dB", with a Spotify link). **Comedy filter:** every playlist drops any track listed under comedy, in any of its genre listings, and any track with speechiness > 0.66, before the 2-per-artist cap (993 comedy tracks and 861 high-speechiness tracks in the catalog). The "Filtered out, and why" section of the app's Demo tab shows an example: "Best Love" by Steve Martin; Steep Canyon Rangers; Paul McCartney, stored as bluegrass but also listed under comedy. Box fit is labeled a consistency check everywhere; the blind listener review is the separate check (completed: 14 listeners, 123 judgments; learned 62, raw 54, no preference 7).
 4. **Follow the milestones; a proper UI, not a notebook.** Milestones as in item 8 above. The demo is a Streamlit app (`streamlit run app.py`) with three tabs: **What this is** (problem, research question, headline findings), **How it works** (pipeline steps tagged with course weeks, confusion matrices, comparison tables) and **Demo** (mood demo with matcher and representation choices, side-by-side compare views, filtered-out examples, song demo, and the blind taste test). No notebooks are in the project.
 
 ---
@@ -78,7 +98,7 @@ The learned fingerprints win on the one automatic metric that isn't circular (se
 | 2. Dataset | `BUILD_LOG.md` Step 1 (source, 113,999 → 89,740 → 81,206 dedupe, 12-family mapping table, comedy/speechiness counts) and Step 3 (artist-holdout split sizes) | Ready |
 | 3. Methods | `BUILD_LOG.md` "Methods used in the final build" (course-topic table + plain-English explanation per method), Steps 4–8 | Ready |
 | 4. Experiments | `BUILD_LOG.md` Steps 4–10 (seed-song test, genre models, dev/final prompt protocol, dev tuning grid for the sentence matcher, evaluation design, listener review design) | Ready |
-| 5. Results | Verdicts above; `table_keyword_vs_sentence_final.md`, `table_raw_vs_learned_final.md`, `genre_reference_metrics.json`, `genre_model_comparison.json`, `confusion_logreg.png`, `confusion_mlp.png` | Ready, except the listener review (sample size 0, HUMAN) |
+| 5. Results | Verdicts above; `table_keyword_vs_sentence_final.md`, `table_raw_vs_learned_final.md`, `genre_reference_metrics.json`, `genre_model_comparison.json`, `confusion_logreg.png`, `confusion_mlp.png` | Ready, listener review included (14 listeners, 123 judgments) |
 | 6. Related Work | Candidate references below only, no written comparison yet | **Thin: the team needs to write 1–2 paragraphs** |
 | 7. Conclusions | Verdicts + known failure modes above | Ready |
 | 8. Acknowledgments | Nothing written yet. Candidates: Dr. Abhijit Mishra's feedback; dataset author maharshipandya; open-source libraries (scikit-learn, PyTorch, sentence-transformers, Streamlit); classmates in the taste test | **Thin: one short paragraph needed** |
