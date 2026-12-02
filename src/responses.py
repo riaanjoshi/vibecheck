@@ -21,6 +21,7 @@ import pandas as pd
 from src import config
 
 STORE = config.ROOT / "responses_store"
+_CREATED_HERE: set = set()      # files written by this process (may not be uploaded yet)
 COLUMNS = ["listener_id", "pair_id", "choice", "is_test", "submitted_at"]
 
 
@@ -38,7 +39,11 @@ def _scheduler():
     repo = remote_repo()
     if not repo:
         return None
+    import shutil
     from huggingface_hub import CommitScheduler, snapshot_download
+    # Start from an exact mirror of the dataset: a stale local copy could otherwise re-upload responses that were
+    # deliberately deleted from the dataset (e.g. a test submission).
+    shutil.rmtree(STORE, ignore_errors=True)
     STORE.mkdir(exist_ok=True)
     try:
         snapshot_download(repo_id=repo, repo_type="dataset", local_dir=STORE, token=os.environ["HF_TOKEN"])
@@ -46,6 +51,22 @@ def _scheduler():
         pass                                   # empty or new repo: nothing to restore yet
     return CommitScheduler(repo_id=repo, repo_type="dataset", folder_path=STORE, every=1,
                            private=True, token=os.environ["HF_TOKEN"])
+
+
+_REMOTE_CACHE = {"t": 0.0, "files": set()}
+
+
+def _remote_files(ttl: float = 30.0) -> set:
+    """CSV files currently in the dataset (cached for `ttl` seconds)."""
+    import time
+    if time.time() - _REMOTE_CACHE["t"] > ttl:
+        from huggingface_hub import HfApi
+        try:
+            files = HfApi(token=os.environ["HF_TOKEN"]).list_repo_files(remote_repo(), repo_type="dataset")
+            _REMOTE_CACHE.update(t=time.time(), files={f for f in files if f.endswith(".csv")})
+        except Exception:
+            pass                                   # keep the last known list if the Hub is unreachable
+    return _REMOTE_CACHE["files"]
 
 
 def storage_label() -> str:
@@ -62,8 +83,10 @@ def save(set_name: str, listener_id: str, answers: dict, is_test: bool = False) 
     if sched is not None:
         folder = STORE / set_name
         folder.mkdir(parents=True, exist_ok=True)
+        name = f"{now[:19].replace(':', '')}_{uuid.uuid4().hex[:8]}.csv"
         with sched.lock:
-            rows.to_csv(folder / f"{now[:19].replace(':', '')}_{uuid.uuid4().hex[:8]}.csv", index=False)
+            rows.to_csv(folder / name, index=False)
+        _CREATED_HERE.add(f"{set_name}/{name}")
     return len(rows)
 
 
@@ -72,7 +95,9 @@ def load(set_name: str, include_tests: bool = False) -> pd.DataFrame:
     frames = []
     if remote_repo():
         _scheduler()
-        frames += [pd.read_csv(f) for f in sorted((STORE / set_name).glob("*.csv"))]
+        keep = _remote_files() | _CREATED_HERE      # a file deleted from the dataset stops counting at once
+        frames += [pd.read_csv(f) for f in sorted((STORE / set_name).glob("*.csv"))
+                   if f"{set_name}/{f.name}" in keep]
     elif local_path(set_name).exists():
         frames.append(pd.read_csv(local_path(set_name)))
     if not frames:
