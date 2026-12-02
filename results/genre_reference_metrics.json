@@ -47,5 +47,6 @@
     "train": 50928,
     "val": 9475,
     "test": 9377
-  }
+  },
+  "majority_baseline_note": "Majority baseline, explained: 0.094 (0.0945) = test accuracy of always guessing edm_dance, the most common family in the TRAINING set (the fair baseline: a model only knows the training data). 0.130 (0.1304) = share of test songs in world, the most common family in the TEST set (what you would score by peeking at the test set). The progress report's 0.127 appears to be this second kind, measured on the team's earlier genre grouping and split, so it is not directly comparable to either number here."
 }

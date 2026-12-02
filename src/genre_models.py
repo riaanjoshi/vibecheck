@@ -21,6 +21,7 @@ from src import config
 from src.features import load_tracks, standardize
 
 FAMS = config.FAMILIES
+MAJORITY_NOTE = "Majority baseline, explained: 0.094 (0.0945) = test accuracy of always guessing edm_dance, the most common family in the TRAINING set (the fair baseline: a model only knows the training data). 0.130 (0.1304) = share of test songs in world, the most common family in the TEST set (what you would score by peeking at the test set). The progress report's 0.127 appears to be this second kind, measured on the team's earlier genre grouping and split, so it is not directly comparable to either number here."
 FAM_TO_ID = {f: i for i, f in enumerate(FAMS)}
 C_GRID = [0.001, 0.01, 0.1, 1.0, 10.0]
 
@@ -167,7 +168,8 @@ def main():
                                  "largest_test_family_share": round(largest_test_share, 4)},
            "per_family_recall_test": recall,
            "progress_report_reference": {"accuracy": 0.316, "macro_f1": 0.283, "top3_accuracy": 0.584, "majority": 0.127},
-           "n": {"train": len(tr), "val": len(va), "test": len(te)}}
+           "n": {"train": len(tr), "val": len(va), "test": len(te)},
+           "majority_baseline_note": MAJORITY_NOTE}
     with open(config.RESULTS_DIR / "genre_reference_metrics.json", "w") as f:
         json.dump(ref, f, indent=2)
 
@@ -200,6 +202,7 @@ def main():
         "per_family_recall_test": {"logistic_regression": recall,
                                    "small_mlp": {f: round(float(cm_mlp[i, i]), 3) for i, f in enumerate(FAMS)}},
         "history": history,
+        "majority_baseline_note": MAJORITY_NOTE,
     }
     with open(config.RESULTS_DIR / "genre_model_comparison.json", "w") as f:
         json.dump(comparison, f, indent=2)

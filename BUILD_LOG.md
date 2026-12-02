@@ -173,6 +173,7 @@ Riaan pasted a combined prompt that repeats Steps 0–11 unchanged and adds a on
 - Any-credited-artist overlap (featured artists included): 0, 0, 0. ✅ (enforced by an `assert`)
 - Scaler fit on train only: `n_samples_seen_` = 50,928 = number of train rows. ✅ Train standardized max |mean| = 3e-16, std 1.000. Test max |mean| = 0.052 (non-zero, as expected with a train-only fit).
 - Largest family in test: world 13.0% (report's majority baseline: 0.127).
+  - *Majority baseline note: 0.094 (0.0945) = test accuracy of always guessing edm_dance, the most common family in the TRAINING set (the fair baseline: a model only knows the training data). 0.130 (0.1304) = share of test songs in world, the most common family in the TEST set (what you would score by peeking at the test set). The progress report's 0.127 appears to be this second kind, measured on the team's earlier genre grouping and split, so it is not directly comparable to either number here.*
 
 **What failed and how it was fixed:**
 1. *Run 1, primary-artist split only:* primary-artist overlap 0, but **1,766 credited artists were in both train and test** through collaborations (a song by A in train featuring B, whose own songs are in test). That breaks the spec's "no artist appears in more than one split".
@@ -234,6 +235,7 @@ Riaan pasted a combined prompt that repeats Steps 0–11 unchanged and adds a on
 - C grid (validation macro-F1): 0.001 → 0.2616, 0.01 → 0.2729, 0.1 → 0.2742, 1 → 0.2740, **10 → 0.2743** (picked; validation macro-F1 is flat at about 0.274 for C ≥ 0.1).
 - **Test, unseen artists (9,377 songs): accuracy 0.311, macro-F1 0.277, top-3 0.572.** Report: 0.316 / 0.283 / 0.584. ✅ Same range (within 0.005 / 0.006 / 0.012).
 - Majority baselines: always predicting the largest *train* family (edm_dance) → 0.094 test accuracy. The largest *test* family (world) is 0.130 of test (report quotes 0.127 for "always guessing the biggest family").
+  - *Majority baseline note: 0.094 (0.0945) = test accuracy of always guessing edm_dance, the most common family in the TRAINING set (the fair baseline: a model only knows the training data). 0.130 (0.1304) = share of test songs in world, the most common family in the TEST set (what you would score by peeking at the test set). The progress report's 0.127 appears to be this second kind, measured on the team's earlier genre grouping and split, so it is not directly comparable to either number here.*
 - Per-family test recall: metal 0.748, calm 0.617, latin 0.504, folk_country 0.464, edm_dance 0.380, rock 0.285, jazz_blues 0.216, kids_misc 0.214, pop 0.170, electronic 0.142, hiphop_rnb 0.127, **world 0.014**. Same pattern as the report's error analysis: sound-based families are easy, culture-based ones (world, pop, kids_misc) are near chance.
 - Confusion matrix saved to `results/confusion_logreg.png`.
 
@@ -261,6 +263,8 @@ Riaan pasted a combined prompt that repeats Steps 0–11 unchanged and adds a on
 | Logistic regression (reference) | 0.311 | 0.277 | 0.572 |
 | **Small MLP** | **0.349** | **0.321** | **0.628** |
 | Progress report LR | 0.316 | 0.283 | 0.584 |
+
+*Majority baseline note: 0.094 (0.0945) = test accuracy of always guessing edm_dance, the most common family in the TRAINING set (the fair baseline: a model only knows the training data). 0.130 (0.1304) = share of test songs in world, the most common family in the TEST set (what you would score by peeking at the test set). The progress report's 0.127 appears to be this second kind, measured on the team's earlier genre grouping and split, so it is not directly comparable to either number here.*
 
 - Fingerprint matrix saved: shape (81,206, 64). Dead units (always 0): 0/64. All-zero rows: 0 (so cosine similarity is defined for every song).
 - Lookup works: the 20 nearest songs in fingerprint space to "How You Remind Me" by Nickelback (rock, test split) have same-family share 0.40 and 19 unique artists. Top picks: Böhse Onkelz, Foo Fighters, Three Days Grace (rock), Arno (jazz_blues), Status Quo (world).
@@ -658,3 +662,69 @@ Picking a different suggestion (3rd option for "21 savage bank account" → Focu
 - After the last prompt: a name box and **Submit** (disabled until a name is entered), then "Saved. Thanks for helping!" and **Start over**. Responses append to `results/listener_responses_<set>.csv` exactly as before. "Results" (with the sample size) and the prompt-set picker stay in a collapsed dropdown.
 
 **Checks:** AppTest clicked through all 7 final prompts (A, B, can't tell, A, A, B, A): each click advanced to the next prompt; answers recorded as {final-01: A, …, final-07: A}; Submit disabled without a name; after submit the success message and Start over appear; the Results summary read "Sample size: 1 listeners x 7 prompts = 7 judgments"; Start over returns to prompt 1. **The test response file this created was deleted afterwards** so it can't be mistaken for a real listener. Live browser: the 10 Spotify players (5 per side) load with Preview play buttons.
+---
+
+## Final coverage check against Canvas (2026-12-01)
+
+Instruction: verify 100% coverage, fix gaps, and change **no** model, result, matcher or final-prompt outcome. Nothing was retrained, re-evaluated or retuned in this pass.
+
+### 1. Instructor feedback → artifact
+
+| Feedback point | Answered in | Concrete artifact |
+|---|---|---|
+| P1 Defined text→audio mapping; keyword baseline | final_summary.md, proposal item 1 | `src/text_matchers.py` (`mood_target`), `src/config.py` `MOODS`, `table_keyword_vs_sentence_final.md` |
+| P2 Raw vs ONE small classifier's hidden layer; LR as reference only | item 2 | `src/genre_models.py`, `models/fingerprints.npy` (local), `genre_reference_metrics.json`, `genre_model_comparison.json`, `confusion_*.png` |
+| P3 Dedupe before split; artist holdout | item 3 | `src/data_prep.py`, `src/features.py`, `data/split_assignments.csv` (local); Step 1 and 3 logs |
+| P4 Don't evaluate only with energy/valence rules | item 4 | "consistency check only" label in every table, `src/evaluate.py`, app |
+| P5 Fixed final prompts, separate dev prompts | item 5 | `src/config.py` `DEV_PROMPTS` / `FINAL_PROMPTS` / `FINAL_EVAL_UNLOCKED`, `FinalPromptsLocked` in `src/evaluate.py` |
+| P6 Three metrics reported separately | item 6 | `eval_*_prompts.csv`, `eval_*_seed_songs.csv`, both tables |
+| P7 Blind preference test with sample size | item 7 | `src/listener_review.py`, `listener_form_final.md`, app taste test (**HUMAN: 0 real listeners**) |
+| P8 Milestones | item 8 | Steps 1–11 in this log |
+| P9 Which learned component helps | item 9 | Verdicts in final_summary.md |
+| R1 Show what changes with learned features | progress item 1 | "What actually changed" in `table_raw_vs_learned_final.md`; app compare view |
+| R2 Same prompt keyword vs sentence; "chill but focused"; fit to both parts | progress item 2 | `table_keyword_vs_sentence_*.md`, `src/playlist.py` dual-box rule, Step 8 log (3/20 → 8/20) |
+| R3 Short playlist example; comedy filter; consistency vs listener review | progress item 3 | App preloaded example + "Filtered out, and why"; `src/baselines.py` `playable_mask` |
+| R4 Milestones; proper UI, not a notebook | progress item 4 | `app.py` (Streamlit), no `.ipynb` in the repo |
+
+Pointer fixes made: `config.py` → `src/config.py`, and every reference to the old app tabs ("Compare tab", "Listener review tab", the 5-tab list) rewritten to the new 3-tab app (What this is / How it works / Demo). All 9 file references in final_summary.md were checked and exist.
+
+### 2. Presentation grading aspects → how they're served
+
+| Aspect | Served by |
+|---|---|
+| (1) Clarity of problem statement | App tab "What this is" (one-liner, problem, research question) |
+| (2) Soundness of approach | App tab "How it works" (steps tagged with course weeks), this log, final_summary.md |
+| (3) Effectiveness of visuals | Both confusion matrices and both comparison tables reachable in "How it works"; live side-by-side compare in "Demo" |
+| (4) Findings and interpretations | Headline findings on "What this is" with the real numbers; verdicts in final_summary.md |
+| (5) Delivery within time (Dec 2: 8 min + 2 Q&A) | Suggested 8-minute path: What this is (1.5 min) → How it works (2.5 min) → Demo: "chill but focused" + compare (2.5 min) → keyword vs sentence on "pregame…" (1 min) → limits (0.5 min). **Rehearsal is HUMAN.** |
+| (6) Handling questions | **HUMAN.** Likely questions with answers in final_summary.md: why mood fit isn't proof; why the sentence model lost on final prompts; why not more models; what the artist holdout costs (14% excluded) |
+
+### 3. Report (Dec 10) raw material
+
+A section-by-section table was added to `results/final_summary.md` ("Raw material for the report"). **Thin sections:** Related Work (candidate references only, prose needed) and Acknowledgments (candidates only). The other 7 sections have full material. The page and format limits (≤ 6 pages excl. references, Times New Roman 11 pt, single spacing, 1-inch margins) are noted there; the write-up itself is HUMAN.
+
+### 4. Class-materials rule, course-week mapping (as given on Canvas)
+
+| Method in the app | Course week |
+|---|---|
+| Audio features, standardization, genre-family grouping, dedupe | Week 1 (feature engineering) |
+| Artist-holdout train/validation/test split, C and early stopping on validation | Week 4 (validation / splits) |
+| Logistic regression (genre reference); nearest-neighbor retrieval | Week 5 (logistic regression + kNN) |
+| Small neural network and its hidden-layer fingerprints | Week 7 (neural networks) |
+| Sentence model (all-MiniLM-L6-v2) comparing text with text | Week 9 (text / transformers) |
+| Using a pretrained model without training it ourselves | Week 11 (transfer learning) |
+| Accuracy, macro-F1, top-3, confusion matrices; mood fit, artist variety, genre match | Week 13 (evaluation metrics) |
+
+This updates the earlier tags in "Methods used in the final build" (which used the feedback's "Week 7 / Week 11" wording). Text/transformers is Week 9, and Week 11 covers the pretrained (transfer-learning) aspect. Every step in the app's "How it works" tab carries its week tag.
+
+### 5. Majority-baseline clarification (numbers unchanged)
+
+Added one explanatory line wherever the majority baseline is quoted: BUILD_LOG.md (Step 3, Step 5, Step 6 table), `results/final_summary.md` (proposal item 2), `results/genre_reference_metrics.json` and `results/genre_model_comparison.json` (new `majority_baseline_note` field; a script asserted every other value is byte-identical), `src/genre_models.py` (same note so a future re-run keeps it; **not re-run**), and the app's "How it works" tab. The line: 0.094 = accuracy of always guessing edm_dance, the most common *training* family (the fair baseline); 0.130 = share of test songs in world, the most common *test* family (peeking at the test set); the progress report's 0.127 appears to be the second kind, on the team's earlier grouping and split, so it isn't directly comparable.
+
+### 6. HUMAN item
+
+The listener review still has **0 real listeners**. The only responses are the dev-set pipeline test, labeled SIMULATED in file names and contents, and never shown as a result. The rebuilt app's taste test reports "Real listeners so far: N" from real responses only.
+
+### Coverage result
+
+All items have a concrete artifact, except: listener data (HUMAN), report prose for Related Work and Acknowledgments (HUMAN, raw material provided), and presentation rehearsal / Q&A (HUMAN).
