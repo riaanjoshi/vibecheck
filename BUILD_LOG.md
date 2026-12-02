@@ -773,3 +773,27 @@ All items have a concrete artifact, except: listener data (HUMAN), report prose 
 - `.gitignore`: added `responses_store/` (local copy of the Space's synced responses).
 
 **Waiting on Riaan:** the Space URL. Then: set `APP_URL`, run `make_qr.py`, redeploy, commit `assets/qr-taste-test.png`, and do the phone-on-cellular test (scan → taste test opens → submit with "This is just a test" ticked → the app shows the test was stored but "0 real listeners").
+---
+
+## Deployment switched to Streamlit Community Cloud (2026-12-01)
+
+**What happened:** Riaan logged in to Hugging Face (user `rianjosh`) and asked me to run the deploy. It failed twice, and nothing was created on Hugging Face:
+1. `400 Bad Request: expected one of "gradio"|"docker"|"static"`: Hugging Face no longer offers a Streamlit Space type. I added a Dockerfile and switched to a Docker Space.
+2. `402 Payment Required`: "hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription."
+
+Riaan chose the free option: **Streamlit Community Cloud**, running the app from the GitHub repo.
+
+**Changes:**
+- Removed `Dockerfile` (never committed) and `scripts/deploy_to_space.py`.
+- New `src/artifacts.py`: if data/models are missing at startup, downloads the exact files from the private Hugging Face repo `config.ARTIFACTS_REPO = "rianjosh/vibecheck-artifacts"` using the `HF_TOKEN` secret. Storing files on Hugging Face is free; only hosting apps costs money. Nothing is retrained.
+- New `scripts/upload_artifacts.py`: **run** — uploaded the 6 artifacts (tracks_clean.parquet, split_assignments.csv, scaler.pkl, mlp.pt, fingerprints.npy, logreg.pkl) to that private repo.
+- `app.py`: copies the Streamlit secrets `HF_TOKEN` / `RESPONSES_DATASET` into the environment and calls `artifacts.ensure()` before loading the engine.
+- `requirements.txt`: `--extra-index-url https://download.pytorch.org/whl/cpu` so Linux installs the CPU-only torch 2.15.0 (checked it exists on that index) instead of ~2 GB of GPU libraries.
+- `.gitignore`: `.streamlit/secrets.toml`.
+- `README.md`: Streamlit Cloud deploy steps (replacing the Hugging Face Space steps).
+
+**Checks:**
+- **Fresh clone with no data:** cloned the repo into the scratchpad (empty `data/`, `models/`) and ran the app with only `HF_TOKEN` set. It downloaded all 6 files, the tabs were ["What this is", "How it works", "Demo"], and the preloaded prompt read "We read this as: Chill + Focus". The SHA-256 of all 6 downloaded files matches the local originals, so the deployed app gives identical results.
+- **Persistent responses:** with `RESPONSES_DATASET = "rianjosh/vibecheck-responses"`, saved one submission marked as a test (2 answers), pushed it, wiped the local store (simulated restart) and reloaded from the dataset: 2 stored answers, 2 marked test, **0 real answers counted**. The private dataset now exists and contains only that test-marked row.
+
+**Waiting on Riaan:** the deploy click on share.streamlit.io (needs his GitHub login) with the two secrets, then the app URL → `APP_URL` → `make_qr.py` → commit and push (Streamlit redeploys automatically) → the phone-on-cellular test.

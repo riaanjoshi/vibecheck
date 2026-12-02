@@ -77,27 +77,25 @@ python -m src.listener_review --set final --summarize  # after listeners submit 
 
 Results land in `results/` (`final_summary.md` is the write-up). The full build record is `BUILD_LOG.md`.
 
-## Deploy to Hugging Face Spaces
+## Deploy (Streamlit Community Cloud, free)
 
-The app runs on a free Streamlit Space. `data/` and `models/` aren't in GitHub, so `scripts/deploy_to_space.py`
-uploads the code from this folder **together with the exact precomputed artifacts** (no retraining). It uses the
-Hugging Face API, so git-lfs isn't needed.
+The app runs on Streamlit Community Cloud straight from this GitHub repo. `data/` and `models/` aren't in GitHub;
+they live in the private Hugging Face repo `rianjosh/vibecheck-artifacts` (uploaded once with
+`python scripts/upload_artifacts.py`), and the app downloads those exact files on first start (`src/artifacts.py`).
+Real taste-test answers are saved to the private Hugging Face dataset `rianjosh/vibecheck-responses`, so they survive
+restarts.
 
-1. Make a free account at https://huggingface.co and create a **write** token (Settings → Access Tokens → New token →
-   type "Write").
-2. Log in on this machine: `.venv/bin/hf auth login` (paste the token).
-3. Deploy (replace `<you>` with your Hugging Face username):
-   ```bash
-   .venv/bin/python scripts/deploy_to_space.py <you>/vibecheck --responses-dataset <you>/vibecheck-responses
+1. Go to https://share.streamlit.io and sign in with GitHub (allow access to private repos when asked).
+2. **Create app** → "Deploy a public app from GitHub" → repository `riaanjoshi/vibecheck`, branch `main`,
+   main file `app.py`, App URL `vibecheck` (or any free name).
+3. **Advanced settings** → Python version **3.12** → Secrets:
+   ```toml
+   HF_TOKEN = "hf_..."            # a Hugging Face token that can read/write your repos
+   RESPONSES_DATASET = "rianjosh/vibecheck-responses"
    ```
-   This creates a public Streamlit Space, uploads everything the app needs, creates a **private** dataset repo for
-   taste-test responses, and stores your token as the Space secret `HF_TOKEN` (needed to save responses there).
-4. Wait for the Space to show **Running** (first build takes several minutes). The app URL is
-   `https://<you>-vibecheck.hf.space`.
-5. Set `APP_URL` in `src/config.py` to that URL, run `.venv/bin/python scripts/make_qr.py` (writes
-   `assets/qr-taste-test.png`), then run step 3 again so the live app shows the QR code.
+4. **Deploy.** The first start installs packages and downloads the data (a few minutes).
+5. Make sure the app is viewable by anyone (app menu → Share → public).
+6. Set `APP_URL` in `src/config.py` to the app's URL, run `python scripts/make_qr.py` (writes
+   `assets/qr-taste-test.png`), commit and push. Streamlit Cloud redeploys automatically on every push.
 
-To redeploy after any change, run step 3 again. The QR code opens `APP_URL/?start=taste-test`, which lands on the
-Demo tab with the taste test at the top. Real responses are saved to the private dataset (they survive Space
-restarts); summarize them with `python -m src.listener_review --set final --summarize` after downloading, or read
-the count in the app.
+The QR code opens `APP_URL/?start=taste-test`, which lands on the Demo tab with the taste test at the top.
