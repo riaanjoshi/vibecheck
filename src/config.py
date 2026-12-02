@@ -184,7 +184,7 @@ FINAL_PROMPTS = [
 # Deployment
 # --------------------------------------------------------------------------------------
 # Public URL of the deployed app (Streamlit Community Cloud). Set once it is live; the QR codes use it.
-APP_URL = None
+APP_URL = "https://vibecheck-12345.streamlit.app"
 # Private Hugging Face repo holding the precomputed data/models (they are kept out of GitHub).
 # The app downloads them on first start if they are missing (src/artifacts.py).
 ARTIFACTS_REPO = "rianjosh/vibecheck-artifacts"

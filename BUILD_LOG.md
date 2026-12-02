@@ -797,3 +797,12 @@ Riaan chose the free option: **Streamlit Community Cloud**, running the app from
 - **Persistent responses:** with `RESPONSES_DATASET = "rianjosh/vibecheck-responses"`, saved one submission marked as a test (2 answers), pushed it, wiped the local store (simulated restart) and reloaded from the dataset: 2 stored answers, 2 marked test, **0 real answers counted**. The private dataset now exists and contains only that test-marked row.
 
 **Waiting on Riaan:** the deploy click on share.streamlit.io (needs his GitHub login) with the two secrets, then the app URL → `APP_URL` → `make_qr.py` → commit and push (Streamlit redeploys automatically) → the phone-on-cellular test.
+---
+
+## Live app + QR code (2026-12-01)
+
+- **Live:** https://vibecheck-12345.streamlit.app (Streamlit Community Cloud, deployed by Riaan from `riaanjoshi/vibecheck`, branch `main`). The first deploy ran before the secrets were added and failed with `RepositoryNotFoundError` (no token sent to the private artifacts repo). I added a plain-language error for a missing/unusable `HF_TOKEN` (`src/artifacts.py`, `app.py`; tested with no token → "No HF_TOKEN secret found…" instead of a stack trace). After Riaan saved the secrets, the app loaded: checked in Chrome, "What this is" renders. Note: the Cloud app runs Python 3.14 (Streamlit's default), not 3.12; all packages installed and the app runs.
+- `src/config.py`: `APP_URL = "https://vibecheck-12345.streamlit.app"`.
+- `assets/qr-taste-test.png` generated with `scripts/make_qr.py` → `https://vibecheck-12345.streamlit.app/?start=taste-test` (820×820, error correction M) for the slides.
+- The app shows the QR on "What this is" ("Try it yourself: scan to run the 2-minute taste test") and directly above the taste test (AppTest: both blocks render with that link).
+- **Waiting on Riaan:** the phone-on-cellular test (scan → taste test opens → submit with "This is just a test" ticked → saved, still "0 real listeners") and confirming the app's Share setting is public.
