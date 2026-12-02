@@ -39,8 +39,21 @@ st.markdown("""
 
 
 # ============================================================================ cached resources
+def load_secrets():
+    """Streamlit Cloud secrets (HF_TOKEN, RESPONSES_DATASET) -> environment, for src.artifacts / src.responses."""
+    import os
+    try:
+        for k in ("HF_TOKEN", "RESPONSES_DATASET"):
+            if k in st.secrets and not os.environ.get(k):
+                os.environ[k] = str(st.secrets[k])
+    except Exception:
+        pass                                    # no secrets file locally: fine
+
+
 @st.cache_resource(show_spinner="Loading 81,206 songs and the models…")
 def engine():
+    from src import artifacts
+    artifacts.ensure()                          # downloads data/models on first start in the cloud
     eng = get_engine()
     match("warm up", "sentence")
     return eng
@@ -215,6 +228,7 @@ def taste_test():
 
 
 # ============================================================================ page
+load_secrets()
 eng = engine()
 st.title("🎧 VibeCheck")
 tab_what, tab_how, tab_demo = st.tabs(["What this is", "How it works", "Demo"],

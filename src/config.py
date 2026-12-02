@@ -183,6 +183,9 @@ FINAL_PROMPTS = [
 # --------------------------------------------------------------------------------------
 # Deployment
 # --------------------------------------------------------------------------------------
-# Public URL of the Hugging Face Space. Set once the Space is live; the QR codes use it.
+# Public URL of the deployed app (Streamlit Community Cloud). Set once it is live; the QR codes use it.
 APP_URL = None
+# Private Hugging Face repo holding the precomputed data/models (they are kept out of GitHub).
+# The app downloads them on first start if they are missing (src/artifacts.py).
+ARTIFACTS_REPO = "rianjosh/vibecheck-artifacts"
 TASTE_TEST_PARAM = "start=taste-test"

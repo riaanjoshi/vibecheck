@@ -18,3 +18,6 @@ venv/
 # local tooling
 .claude/
 responses_store/
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml
