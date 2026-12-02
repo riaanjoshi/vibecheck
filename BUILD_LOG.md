@@ -756,3 +756,20 @@ All items have a concrete artifact, except: listener data (HUMAN), report prose 
 - Live browser: all three tabs render; confusion matrices load; Spotify previews load; `/?start=taste-test` opens on Demo with the taste test at the top.
 
 **Fixed during the check:** "Filtered out, and why" only found a comedy example, because no high-speechiness track was within the nearest 6,000 songs in fingerprint space. It now searches the whole catalog, so both kinds of removal are always shown.
+---
+
+## Deploy prep for Hugging Face Spaces + QR code tooling (2026-12-01)
+
+**Request (Riaan):** (1) prepare for a Streamlit Space: requirements at root, app loads precomputed data/models at startup with no local-only paths, `APP_URL` in `src/config.py` once known, exact steps to create and connect the Space. (2) A QR code to `APP_URL?start=taste-test` that opens the taste test directly, shown on "What this is" and above the taste test, plus `assets/qr-taste-test.png`.
+
+**Done:**
+- `requirements.txt` at root, pinned to the tested versions (pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, torch 2.15.0, sentence-transformers 6.3.0, streamlit 1.68.0, datasets 5.2.0, huggingface_hub 2.5.0, plotly 7.2.0, matplotlib 3.11.2, pyarrow 26.0.1, qrcode[pil] 8.2).
+- Paths: everything is relative to the repo root (`config.ROOT`), so there are no local-only paths. At startup the app loads `data/tracks_clean.parquet`, `data/split_assignments.csv`, `models/scaler.pkl`, `models/mlp.pt` and `models/fingerprints.npy`; the sentence model downloads from Hugging Face on first run.
+- `scripts/deploy_to_space.py`: creates the Space (Streamlit SDK), uploads the code plus those exact artifacts through the Hugging Face API (git-lfs isn't installed on this Mac and isn't needed), adds the Space README header (`sdk: streamlit`, `sdk_version: 1.68.0`, `python_version: "3.12"`, `app_file: app.py`), and with `--responses-dataset` creates a private dataset repo and sets the Space secret `HF_TOKEN` and variable `RESPONSES_DATASET`. It never uploads local response files. **Not run yet:** this Mac isn't logged in to Hugging Face, and creating the Space is Riaan's call. Steps are in README.md.
+- Why GitHub isn't "connected" directly: the Space needs the data/models, which stay out of GitHub per `.gitignore`, so a GitHub→Space sync couldn't build the app. The deploy script uploads from the local folder instead (run it again to redeploy).
+- `src/config.py`: `APP_URL = None` (set it to `https://<user>-vibecheck.hf.space` once live) and `TASTE_TEST_PARAM = "start=taste-test"`.
+- The app already honors `?start=taste-test` (opens on Demo with the taste test at the top; see the app rebuild entry) and shows the QR on "What this is" ("Try it yourself: scan to run the 2-minute taste test") and directly above the taste test, as soon as `APP_URL` is set. Tested with a placeholder URL: both QR blocks render with the right link.
+- `scripts/make_qr.py` writes `assets/qr-taste-test.png` (820×820, error correction M) for the slides. It refuses to run while `APP_URL` is None. Tested on a placeholder URL into the scratchpad.
+- `.gitignore`: added `responses_store/` (local copy of the Space's synced responses).
+
+**Waiting on Riaan:** the Space URL. Then: set `APP_URL`, run `make_qr.py`, redeploy, commit `assets/qr-taste-test.png`, and do the phone-on-cellular test (scan → taste test opens → submit with "This is just a test" ticked → the app shows the test was stored but "0 real listeners").

@@ -17,3 +17,4 @@ venv/
 
 # local tooling
 .claude/
+responses_store/

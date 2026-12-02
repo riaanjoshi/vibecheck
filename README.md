@@ -77,12 +77,27 @@ python -m src.listener_review --set final --summarize  # after listeners submit 
 
 Results land in `results/` (`final_summary.md` is the write-up). The full build record is `BUILD_LOG.md`.
 
-## Deploy to Hugging Face Spaces (optional)
+## Deploy to Hugging Face Spaces
 
-1. Create a new Space with the **Streamlit** SDK.
-2. Push this repo (`app.py` and `requirements.txt` are at the root, which is what Spaces expects).
-3. `data/` and `models/` are gitignored. Either run the rebuild commands above once in the Space (add a small
-   startup script), or commit the five artifacts the app needs: `data/tracks_clean.parquet` (~8 MB),
-   `data/split_assignments.csv`, `models/scaler.pkl`, `models/mlp.pt` and `models/fingerprints.npy` (~21 MB,
-   use Git LFS).
-4. The sentence model (`all-MiniLM-L6-v2`) downloads automatically on first run. No API keys are needed.
+The app runs on a free Streamlit Space. `data/` and `models/` aren't in GitHub, so `scripts/deploy_to_space.py`
+uploads the code from this folder **together with the exact precomputed artifacts** (no retraining). It uses the
+Hugging Face API, so git-lfs isn't needed.
+
+1. Make a free account at https://huggingface.co and create a **write** token (Settings → Access Tokens → New token →
+   type "Write").
+2. Log in on this machine: `.venv/bin/hf auth login` (paste the token).
+3. Deploy (replace `<you>` with your Hugging Face username):
+   ```bash
+   .venv/bin/python scripts/deploy_to_space.py <you>/vibecheck --responses-dataset <you>/vibecheck-responses
+   ```
+   This creates a public Streamlit Space, uploads everything the app needs, creates a **private** dataset repo for
+   taste-test responses, and stores your token as the Space secret `HF_TOKEN` (needed to save responses there).
+4. Wait for the Space to show **Running** (first build takes several minutes). The app URL is
+   `https://<you>-vibecheck.hf.space`.
+5. Set `APP_URL` in `src/config.py` to that URL, run `.venv/bin/python scripts/make_qr.py` (writes
+   `assets/qr-taste-test.png`), then run step 3 again so the live app shows the QR code.
+
+To redeploy after any change, run step 3 again. The QR code opens `APP_URL/?start=taste-test`, which lands on the
+Demo tab with the taste test at the top. Real responses are saved to the private dataset (they survive Space
+restarts); summarize them with `python -m src.listener_review --set final --summarize` after downloading, or read
+the count in the app.
