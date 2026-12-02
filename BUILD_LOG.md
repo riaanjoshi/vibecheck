@@ -728,3 +728,31 @@ The listener review still has **0 real listeners**. The only responses are the d
 ### Coverage result
 
 All items have a concrete artifact, except: listener data (HUMAN), report prose for Related Work and Acknowledgments (HUMAN, raw material provided), and presentation rehearsal / Q&A (HUMAN).
+---
+
+## App rebuild: What this is · How it works · Demo (2026-12-01)
+
+**Request:** exactly three tabs in this order, understandable by a first-time viewer in 10 seconds, every technical term glossed, every control labeled. Models, results and numbers unchanged (nothing retrained, re-evaluated or retuned).
+
+**Files:** `app.py` (rewritten), new `src/responses.py` (taste-test storage), `src/listener_review.py` (`--summarize` now reads real responses only), `src/config.py` (`APP_URL = None`, `TASTE_TEST_PARAM`), `README.md` (plain-language first screen + the three tabs).
+
+**Tab 1, What this is:** the one-liner; the problem in 3 sentences; "What you do" as three cards (type a mood, get 20 songs, see why); the research question with the two comparisons as cards; "What we found" with the real numbers read from `results/` (27.4% vs 25.8% genre match; 6/8 vs 7/8 on the locked final prompts, "night" mistaken for sleep twice; taste test in progress); a QR block (shown once `APP_URL` is set); the team and course line.
+
+**Tab 2, How it works:** five numbered steps with week badges (1 You type a mood: Weeks 9 + 11; 2 Target sound: Week 1; 3 Closest songs: Weeks 5 + 7; 4 Clean the list: Week 1; 5 How we know it's good: Week 13). Terms glossed inline: valence, speechiness, fingerprint, nearest neighbors, genre family, consistency check, confusion matrix, artist-holdout split (Week 4). Both confusion matrices side by side with "X% right on the first guess, Y% in the top 3" (LR 31%/57%, NN 35%/63%), the majority-baseline clarification line, and the two final comparison tables one click away in "See the full comparison tables".
+
+**Tab 3, Demo (in order):** mood box "Type a mood…" preloaded with "chill but focused" plus example pills; two labeled radios ("How should I read your mood?": Sentence model (understands phrasing) / Keyword matching (simple baseline); "How should I find similar songs?": Learned fingerprints (neural network) / Original audio features); "We read this as: Chill + Focus"; per-part fit "Chill: 14 of 20 · Focus: 8 of 20, consistency check" with a tooltip explaining why it's only a consistency check; the 20-song table (#, Song, Artist, ▶ Spotify, Match, Why this song). "Compare the two ways" is always visible: original vs learned side by side with "5 of 20 songs are the same", then keyword vs sentence side by side. "Filtered out, and why" shows real removed tracks with plain reasons ("Removed: this is a comedy track", Steve Martin; "Removed: speechiness 0.74, mostly talking", Manjari). "Or start from a song you like" uses the forgiving search and shows "N of 20 in the same genre family". The taste test is at the bottom: "Help us test it: 2 minutes".
+
+**Defaults changed:** the matcher defaults to the sentence model (as before). The song representation now defaults to **learned fingerprints**, matching the spec's option order and the provisional verdict.
+
+**Taste test:** same blind A/B flow with in-page Spotify previews, fixed to the final prompt set (no picker, less friction). New "This is just a test, don't count it" checkbox: test submissions are stored with `is_test=True` and excluded from counts. The results area always states the real sample size ("Results so far: 0 real listeners" / "Sample size: 0 real listeners") and says where responses are stored. SIMULATED pipeline data is never loaded.
+
+**Deep link:** `?start=taste-test` opens the app on the Demo tab (`st.tabs(default="Demo")`) with the taste test first and the rest of the demo below.
+
+**Storage for deployment (`src/responses.py`):** locally, responses append to `results/listener_responses_<set>.csv` as before. On Hugging Face Spaces (whose disk is wiped on restart), if the secret `HF_TOKEN` and variable `RESPONSES_DATASET` are set, each submission is also written as its own CSV and synced every minute to a private dataset repo with `huggingface_hub.CommitScheduler`, and existing responses are downloaded on startup.
+
+**Checks:**
+- Streamlit AppTest: tabs exactly ["What this is", "How it works", "Demo"]; 0 exceptions across all 4 matcher × representation states ("We read this as: Chill + Focus", 7 tables); compare line "5 of 20 songs are the same"; keyword + "rainy day in my dorm" → warning; sentence → Chill; song search "21 savage bank account" / "asdf" / "coldplay hymn" all render; deep link → first header "Help us test it: 2 minutes" with the A/B buttons.
+- End-to-end submission: 7 answers + name + test checkbox → "Saved", the stored rows carry `is_test=True`, results still read "0 real listeners". The test file was deleted afterwards.
+- Live browser: all three tabs render; confusion matrices load; Spotify previews load; `/?start=taste-test` opens on Demo with the taste test at the top.
+
+**Fixed during the check:** "Filtered out, and why" only found a comedy example, because no high-speechiness track was within the nearest 6,000 songs in fingerprint space. It now searches the whole catalog, so both kinds of removal are always shown.

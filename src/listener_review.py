@@ -8,7 +8,7 @@ Separate from the energy/valence consistency check: real people pick the better 
 
 Run:
   python -m src.listener_review --set dev --simulate 6     # end-to-end test on SIMULATED responses
-  python -m src.listener_review --set final --summarize     # after real responses are collected (Step 11)
+  python -m src.listener_review --set final --summarize     # real responses only (local file or the Space's dataset)
 """
 import argparse
 
@@ -116,7 +116,9 @@ def main():
     ap.add_argument("--summarize", action="store_true", help="summarize real responses in listener_responses_<set>.csv")
     args = ap.parse_args()
     if args.summarize:
-        print(summarize(args.set, pd.read_csv(RESPONSES(args.set))))
+        from src import responses
+        real = responses.load(args.set)            # real responses only: no tests, never the SIMULATED file
+        print(summarize(args.set, real) if len(real) else f"No real responses yet for the {args.set} set (sample size 0).")
         return
     pairs = generate_pairs(args.set)
     print(f"generated {len(pairs)} blind pairs -> {PAIRS(args.set).name}, key -> {KEY(args.set).name}, "

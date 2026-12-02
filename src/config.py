@@ -179,3 +179,10 @@ FINAL_PROMPTS = [
     {"prompt": "mellow but productive afternoon at the library", "label": ["chill", "focus"]},
     {"prompt": "melancholy and sleepy on a cold night", "label": ["sad", "sleep"]},
 ]
+
+# --------------------------------------------------------------------------------------
+# Deployment
+# --------------------------------------------------------------------------------------
+# Public URL of the Hugging Face Space. Set once the Space is live; the QR codes use it.
+APP_URL = None
+TASTE_TEST_PARAM = "start=taste-test"
