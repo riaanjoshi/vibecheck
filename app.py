@@ -272,11 +272,12 @@ with tab_what:
     learned, raw = (g["KNN, learned"], g["KNN, raw"]) if g is not None else (0.274, 0.258)
     s_ok, k_ok = (int(acc["sentence"]), int(acc["keyword"])) if acc is not None else (6, 7)
     st.markdown(
-        f"- **Fingerprints gave a slightly better genre match:** {learned:.1%} vs {raw:.1%} of picks in the seed "
-        f"song's genre family, with the same artist variety.\n"
-        f"- **The sentence model understood every unusual phrasing on the practice prompts**, but on the locked final "
-        f"test it scored **{s_ok}/8 vs keywords' {k_ok}/8**. It twice mistook “night” for sleep.\n"
-        f"- **The blind taste test with real listeners is the final check** (in progress).")
+        f"- **Learned fingerprints beat the raw audio features on seed-song genre relevance:** {learned:.3f} vs "
+        f"{raw:.3f} (the share of the 20 picks in the seed song's genre family), at equal artist diversity.\n"
+        f"- **On the locked final prompts, the sentence model scored {s_ok}/8 vs the keyword baseline's {k_ok}/8.** It "
+        f"twice mistook “night” for sleep. On the practice (dev) prompts it covered all the phrasings that keywords "
+        f"missed.\n"
+        f"- **The blind listener taste test is the independent check** (in progress).")
     st.write("")
     show_qr("Try it yourself: scan to run the 2-minute taste test")
     st.divider()
@@ -293,14 +294,16 @@ with tab_how:
          "<b>sentence model</b> (a pretrained language model that compares meaning, so it understands phrasing). "
          "We use it as-is without retraining, which is transfer learning."),
         ("2. The mood becomes a target sound", [1],
-         "Each mood is a recipe: target <b>energy</b>, <b>valence</b> (how positive a song sounds), <b>tempo</b> and "
-         "more. Text is never compared to audio directly; the mood is the bridge. Mixed moods like “chill but "
-         "focused” average the two recipes, and the playlist must contain <b>at least 8 songs fitting EACH mood</b>."),
+         "Each of the six moods has a fixed audio-feature target that the team defined: <b>energy</b>, <b>valence</b> "
+         "(how positive a song sounds), <b>tempo</b>, acousticness and the rest. Text is never compared to audio "
+         "directly; the matched mood is the bridge."),
         ("3. We find the closest songs", [5, 7],
-         "Among <b>81,206 songs</b> (duplicates removed first), we take the 200 nearest to the target, measured two "
-         "ways: <b>original audio features</b> (nearest neighbors, Week 5) or <b>neural-net fingerprints</b> (Week 7). "
-         "A fingerprint is the 64 numbers a small neural network produces inside itself after learning to recognize "
-         "genre families."),
+         "The target is the matched mood's defined audio-feature target. For a blend like “chill but focused”, it is "
+         "the <b>average of the two moods' targets</b>, and at least <b>8 of the 20 picks must fall inside each "
+         "mood's energy/valence box</b> (target ± 0.15 on both). Among <b>81,206 songs</b> (duplicates removed "
+         "first), we take the 200 nearest to that target, measured two ways: <b>original audio features</b> "
+         "(nearest neighbors, Week 5) or <b>neural-net fingerprints</b> (Week 7). A fingerprint is the 64 numbers a "
+         "small neural network produces inside itself after learning to recognize genre families."),
         ("4. We clean the list", [1],
          "Comedy and spoken-word tracks are removed (<b>speechiness</b>, how much of a track is talking, above 0.66). "
          "At most <b>2 songs per artist</b>. Then we take the top 20."),

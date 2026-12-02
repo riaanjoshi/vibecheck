@@ -806,3 +806,12 @@ Riaan chose the free option: **Streamlit Community Cloud**, running the app from
 - `assets/qr-taste-test.png` generated with `scripts/make_qr.py` → `https://vibecheck-12345.streamlit.app/?start=taste-test` (820×820, error correction M) for the slides.
 - The app shows the QR on "What this is" ("Try it yourself: scan to run the 2-minute taste test") and directly above the taste test (AppTest: both blocks render with that link).
 - **Waiting on Riaan:** the phone-on-cellular test (scan → taste test opens → submit with "This is just a test" ticked → saved, still "0 real listeners") and confirming the app's Share setting is public.
+---
+
+## Copy corrections + listener count reset (2026-12-01)
+
+Wording only: no code logic, model or result changed.
+
+1. **"What this is" → "What we found"** now states the findings from `results/final_summary.md` with numbers: learned fingerprints beat raw features on seed-song genre relevance (0.274 vs 0.258) at equal artist diversity (18.94 vs 18.91 unique artists); on the locked final prompts the sentence model scored 6/8 vs the keyword baseline's 7/8, twice mistaking "night" for sleep, while on the dev prompts it covered all the phrasings keywords missed; the blind listener taste test is the independent check, in progress.
+2. **"How it works" steps 2–3** now describe the real method in `src/config.py`: each mood's target is the team's defined audio-feature target (`MOODS[m]["target"]`); for a blend the target is the average of the two moods' targets (`mood_target`), with at least 8 of 20 picks required inside each mood's energy/valence box (target ± 0.15, `BOX_HALF_WIDTH`, `BLEND_MIN_PER_PART = 8`). The vague "recipe" wording was removed. The full method is in step 3, as requested; step 2 keeps a one-line definition so the steps still read in order.
+3. **Deleted the taste-test response submitted under "TEST"** from the private dataset `rianjosh/vibecheck-responses`: file `final/2026-12-02T004610_6fa87604.csv` (7 answers, not marked as a test, so it counted as 1 listener). The only file left is my earlier `STORAGE-CHECK` storage test (2 answers, marked `is_test=True`, never counted), so the real listener count is 0.
